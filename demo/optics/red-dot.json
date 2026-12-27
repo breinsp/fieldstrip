@@ -2,15 +2,15 @@
   "name": "Red dot",
   "about": "Tube sight, no magnification",
   // y is up from the rail, and z forward from the middle of the clamp
-  "points": { "glass": [0, 34, -6], "glassRadius": 14.5 },
+  "points": { "glass": [0, 34, -6], "glassRadius": 16 },
   "parts": {
     "body": [
       { "box": [0, 2, 0.0], "size": [26, 9, 48], "color": "dark", "bevel": 2 },
       { "box": [-15, 0, 0.0], "size": [5, 7, 14], "color": "steel", "bevel": 1 },
       { "slab": [[-18, 4], [-14, 20], [14, 20], [18, 4]], "width": 16, "color": "dark", "bevel": 2 },
-      { "tube": [[-46, 15], [-46, 18], [46, 18], [46, 15], [-46, 15]], "y": 34, "sides": 12, "color": "polymer" },
-      { "tube": [[-50, 15.4], [-50, 19.5], [-40, 19.5], [-40, 15.4], [-50, 15.4]], "y": 34, "sides": 12, "color": "dark" },
-      { "tube": [[40, 15.4], [40, 19.5], [50, 19.5], [50, 15.4], [40, 15.4]], "y": 34, "sides": 12, "color": "dark" },
+      { "tube": [[-28, 16.4], [-28, 18], [28, 18], [28, 16.4], [-28, 16.4]], "y": 34, "sides": 12, "color": "polymer" },
+      { "tube": [[-32, 16.6], [-32, 19.5], [-23, 19.5], [-23, 16.6], [-32, 16.6]], "y": 34, "sides": 12, "color": "dark" },
+      { "tube": [[23, 16.6], [23, 19.5], [32, 19.5], [32, 16.6], [23, 16.6]], "y": 34, "sides": 12, "color": "dark" },
       { "strut": [[-16, 34, 4], [-27, 34, 4]], "radius": 8, "sides": 8, "color": "dark" },
       { "strut": [[0, 50, 4], [0, 57, 4]], "radius": 6, "sides": 8, "color": "dark" }
     ]

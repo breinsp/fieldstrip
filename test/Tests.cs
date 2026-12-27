@@ -56,6 +56,9 @@ public partial class Tests : Node {
     var glass = optic.Glass().GetAabb();
     Check($"{name} stands on the rail", MathF.Abs(body.Position.Y) < 0.006f);
     Check($"{name} has its glass inside", body.Grow(0.001f).Encloses(glass));
+    var middle = optic.At(optic.Points.Glass);
+    var toEye = new Vector3(middle.X, middle.Y, body.Position.Z - 0.1f);
+    Check($"{name} has nothing in front of its glass", optic.Mesh(WeaponPart.Body).GenerateTriangleMesh().IntersectSegment(toEye, middle).Count == 0);
     Check($"{name} is looked through above every weapon", weapons.All(weapon => Weapon_(weapon, optic)));
 
     static bool Weapon_(WeaponDesign weapon, WeaponDesign optic) {

@@ -2,14 +2,14 @@
   "name": "4× scope",
   "about": "A combat scope with a square body",
   // y is up from the rail, and z forward from the middle of the clamp
-  "points": { "glass": [0, 40, -50], "glassRadius": 15 },
+  "points": { "glass": [0, 40, -54], "glassRadius": 14.7 },
   "parts": {
     "body": [
       { "box": [0, 2, 3.0], "size": [26, 9, 74], "color": "dark", "bevel": 2 },
       { "box": [-15, 0, 3.0], "size": [5, 7, 14], "color": "steel", "bevel": 1 },
       { "slab": [[-36, 8], [-30, 24], [36, 24], [44, 8]], "width": 22, "color": "dark", "bevel": 3 },
       { "slab": [[-34, 24], [-34, 54], [-26, 60], [26, 60], [36, 52], [36, 24]], "width": 36, "color": "tan", "bevel": 7 },
-      { "tube": [[-52, 0], [-52, 14.6], [-57, 14.8], [-57, 19.5], [-40, 19.5], [-32, 17]], "y": 40, "sides": 12, "color": "dark" },
+      { "tube": [[-52, 0], [-52, 14.6], [-57, 14.8], [-57, 19.5], [-40, 19.5], [-32, 17], [-16, 16]], "y": 40, "sides": 12, "color": "dark" },
       { "tube": [[30, 17], [46, 22], [78, 22], [78, 18.6], [68, 18.6], [68, 0]], "y": 40, "sides": 12, "color": "tan" },
       { "tube": [[67.8, 0], [68, 18.6]], "y": 40, "sides": 12, "color": "black" },
       { "strut": [[-17, 42, 2], [-28, 42, 2]], "radius": 9, "sides": 8, "color": "dark" },

@@ -2,7 +2,7 @@
   "name": "3× prism scope",
   "about": "Short, with a wedge of a body",
   // y is up from the rail, and z forward from the middle of the clamp
-  "points": { "glass": [0, 38, -46], "glassRadius": 15 },
+  "points": { "glass": [0, 38, -49.5], "glassRadius": 14.7 },
   "parts": {
     "body": [
       { "box": [0, 2, 2.0], "size": [26, 9, 64], "color": "dark", "bevel": 2 },

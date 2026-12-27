@@ -41,9 +41,9 @@
       { "box": [50, 98, 330], "size": [3, 32, 14], "color": "dark" },
       { "box": [22, 98, 330], "size": [3, 32, 14], "color": "dark" },
       { "box": [36, 115, 330], "size": [31, 3, 14], "color": "dark" },
-      { "slab": [[14, 50], [18, 90], [30, 90], [34, 50]], "x": 36, "width": 24, "bevel": 2, "color": "dark" },
-      { "box": [43, 97, 24], "size": [9, 16, 5], "color": "dark" },
-      { "box": [29, 97, 24], "size": [9, 16, 5], "color": "dark" }
+      { "slab": [[14, 50], [18, 90], [30, 90], [34, 50]], "x": 36, "width": 12, "bevel": 2, "color": "dark" },
+      { "box": [41.6, 97, 24], "size": [5, 16, 5], "color": "dark" },
+      { "box": [30.4, 97, 24], "size": [5, 16, 5], "color": "dark" }
     ],
     "trigger": [ { "bar": [[-3, -82], [-2, -94], [6, -106]], "width": 8, "thick": 4, "color": "steel" } ],
     "round": [

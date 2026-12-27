@@ -2,7 +2,7 @@
   "name": "8× scope",
   "about": "A long one for far away, with a sunshade",
   // y is up from the rail, and z forward from the middle of the clamp
-  "points": { "glass": [0, 46, -102], "glassRadius": 18 },
+  "points": { "glass": [0, 46, -105.5], "glassRadius": 18.2 },
   "parts": {
     "body": [
       { "box": [0, 3, -30], "size": [26, 10, 18], "color": "dark", "bevel": 2 },

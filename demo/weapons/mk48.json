@@ -50,9 +50,9 @@
     "sights": [
       { "box": [0, 52, 440], "size": [2.6, 44, 3], "color": "dark" },
       { "slab": [[430, 28], [433, 79], [447, 79], [450, 28]], "x": 9, "width": 3, "mirror": true, "color": "dark" },
-      { "slab": [[-56, 42], [-54, 58], [-30, 60], [-26, 44]], "width": 24, "bevel": 2, "color": "dark" },
-      { "box": [7, 66, -46], "size": [9, 16, 5], "mirror": true, "color": "dark" },
-      { "box": [0, 63, -46], "size": [6, 11, 5], "color": "dark" }
+      { "slab": [[-59, 47], [-57, 56], [-37, 56], [-33, 47]], "width": 18, "bevel": 1.5, "color": "blued" },
+      { "box": [0, 61.75, -46], "size": [5, 12.5, 4], "color": "blued" },
+      { "tube": [[-48, 5], [-48, 7.4], [-44, 7.4], [-44, 5], [-48, 5]], "y": 74, "sides": 12, "color": "blued" }
     ],
     "bolt": [
       { "box": [-33, 2, 120], "size": [22, 9, 12], "bevel": 2, "color": "steel" }

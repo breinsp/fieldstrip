@@ -28,7 +28,7 @@ What comes out is in meters, with the middle of the right fist (`grip`) at the o
 | `port`, `portOut` | Where empty cases come out, and which way they fly |
 | `well`, `wellOut` | The origin of the magazine, or of a launcher's round, and which way it comes out |
 | `handle`, `travel` | The handle of the bolt, and how far it goes back (one number) |
-| `glass`, `glassRadius` | Of an optic: the glass one looks into |
+| `glass`, `glassRadius` | Of an optic: the glass one looks into. In a closed tube it has to be nearer to the eye than what closes it |
 
 For an optic, y is up from the rail and z forward from the middle of its clamp.
 
