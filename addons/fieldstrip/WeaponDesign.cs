@@ -34,6 +34,18 @@ public enum WeaponPart {
   Spare,
 }
 
+/// <summary>The places for things that go onto a weapon, one for each.</summary>
+public enum Fitting {
+  /// <summary>Around the end of the barrel: a silencer, a muzzle brake.</summary>
+  Thread,
+
+  /// <summary>Below what the other hand holds: a grip, a bipod.</summary>
+  Under,
+
+  /// <summary>On a side, or below a pistol: a laser, a light.</summary>
+  Side,
+}
+
 /// <summary>
 /// Where on a weapon everything is, in millimeters: x to its left, y up from the middle of the bore, z forward from the trigger.
 /// What a weapon does not have is left out.
@@ -60,7 +72,20 @@ public sealed record WeaponPoints {
   /// <summary>Where the bottom of an optic goes.</summary>
   public float[]? Rail { get; init; }
 
+  /// <summary>Where the round comes out, and of a light or a laser the light.</summary>
   public float[]? Muzzle { get; init; }
+
+  /// <summary>Where a silencer or a muzzle brake begins. It goes over what is already there.</summary>
+  public float[]? Thread { get; init; }
+
+  /// <summary>Where the top of a grip or a bipod goes.</summary>
+  public float[]? Under { get; init; }
+
+  /// <summary>Where a light or a laser is held.</summary>
+  public float[]? Side { get; init; }
+
+  /// <summary>Which way it sticks out from there.</summary>
+  public float[] SideOut { get; init; } = [1f, 0f, 0f];
 
   /// <summary>Where the empty cases come out.</summary>
   public float[]? Port { get; init; }
@@ -87,6 +112,7 @@ public sealed record WeaponPoints {
   internal IEnumerable<(string Name, float[] At)> All =>
     new (string, float[]?)[] {
       ("grip", Grip), ("gripUp", GripUp), ("support", Support), ("supportAlong", SupportAlong), ("butt", Butt), ("post", Post), ("rail", Rail), ("muzzle", Muzzle),
+      ("thread", Thread), ("under", Under), ("side", Side), ("sideOut", SideOut),
       ("port", Port), ("portOut", PortOut), ("well", Well), ("wellOut", WellOut), ("handle", Handle), ("glass", Glass),
     }.Where(point => point.Item2 is not null).Select(point => (point.Item1, point.Item2!));
 }
@@ -128,6 +154,9 @@ public sealed class WeaponDesign {
 
   public WeaponPoints Points { get; init; } = new();
 
+  /// <summary>Of something that goes onto weapons: where. Its origin goes there.</summary>
+  public Fitting? Fits { get; init; }
+
   /// <summary>More colors, by name.</summary>
   public Dictionary<string, string> Colors { get; init; } = [];
 
@@ -160,6 +189,16 @@ public sealed class WeaponDesign {
 
   /// <summary>One of the <see cref="Points"/> where the meshes have it: in meters, from the fist.</summary>
   public Vector3 At(float[]? point) => (Solid.Point(point ?? throw new InvalidOperationException($"{Name} has no such point."), "point") - Fist) * 0.001f;
+
+  /// <summary>Where on it something of that kind goes, or null if this has no place for it.</summary>
+  public Transform3D? Place(Fitting fitting) => fitting switch {
+    Fitting.Thread when Points.Thread is not null => new(Basis.Identity, At(Points.Thread)),
+    Fitting.Under when Points.Under is not null => new(Basis.Identity, At(Points.Under)),
+    Fitting.Side when Points.Side is not null => new(Out(Towards(Points.SideOut)), At(Points.Side)),
+    _ => null,
+  };
+
+  private static Basis Out(Vector3 way) => new(way, Vector3.Back.Cross(way), Vector3.Back);
 
   /// <summary>Which way, of length 1.</summary>
   public static Vector3 Towards(float[] way) => Solid.Point(way, "way").Normalized();

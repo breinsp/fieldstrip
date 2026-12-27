@@ -6,14 +6,17 @@ using Godot;
 
 /// <summary>
 /// Looks at one weapon after the other. With <c>-- --shot=picture.png</c> it takes a picture and ends: of <c>--weapon=akm</c>, or of several with
-/// <c>--weapons=akm,p90</c> or <c>all</c> side by side; <c>--apart=1</c> takes it apart, <c>--turn=30</c> turns it, <c>--optic=holo</c> puts a sight on, <c>--side</c> looks at it square from its right.
+/// <c>--weapons=akm,p90</c> or <c>all</c> side by side; <c>--apart=1</c> takes it apart, <c>--turn=30</c> turns it, <c>--optic=holo</c> puts a sight on, <c>--with=silencer,bipod</c> other things, <c>--side</c> looks at it square from its right.
 /// </summary>
 public partial class Demo : Node3D {
   private const string Folder = "res://demo/weapons";
   private const string Optics = "res://demo/optics";
+  private const string Attachments = "res://demo/attachments";
 
   private string[] _files = [];
   private string[] _optics = [];
+  private string[] _attachments = [];
+  private string[] _with = [];
   private int _shown;
   private int _optic = -1;
   private Weapon? _weapon;
@@ -41,6 +44,8 @@ public partial class Demo : Node3D {
     _files = Names(Folder);
     _optics = Names(Optics);
     _optic = Array.IndexOf(_optics, Option("optic"));
+    _attachments = Names(Attachments);
+    _with = Option("with")?.Split(',') ?? [];
     var layer = new CanvasLayer();
     AddChild(layer);
     layer.AddChild(_label = new() { Position = new(28f, 22f) });
@@ -71,15 +76,17 @@ public partial class Demo : Node3D {
     var optic = _optic < 0 ? null : WeaponDesign.Load($"{Optics}/{_optics[_optic]}.json");
     var weapon = Weapon.Create(WeaponDesign.Load($"{Folder}/{name}.json"), sights: optic is null);
     if (optic is not null) { weapon.Mount(optic); }
+    foreach (var part in _with) { weapon.Attach(WeaponDesign.Load($"{Attachments}/{part}.json")); }
     return weapon;
   }
 
   private static string? Option(string name) => OS.GetCmdlineUserArgs().FirstOrDefault(arg => arg.StartsWith($"--{name}="))?[(name.Length + 3)..];
 
   private void Pose() {
-    var names = Option("weapons") is { } many ? (many == "optics" ? [] : many == "all" ? _files : many.Split(',')) : [Option("weapon") ?? "akm"];
-        var weapons = names.Select(Build).ToArray();
+    var names = Option("weapons") is { } many ? (many is "optics" or "attachments" ? [] : many == "all" ? _files : many.Split(',')) : [Option("weapon") ?? "akm"];
+    var weapons = names.Select(Build).ToArray();
     if (Option("weapons") == "optics") { weapons = [.. _optics.Select(name => Weapon.Create(WeaponDesign.Load($"{Optics}/{name}.json")))]; }
+    if (Option("weapons") == "attachments") { weapons = [.. _attachments.Select(name => Weapon.Create(WeaponDesign.Load($"{Attachments}/{name}.json")))]; }
     var apart = float.Parse(Option("apart") ?? "0");
     foreach (var weapon in weapons) { weapon.TakeApart(apart); }
     var columns = int.Parse(Option("columns") ?? (weapons.Length > 8 ? "3" : weapons.Length > 3 ? "2" : "1"));
@@ -111,7 +118,7 @@ public partial class Demo : Node3D {
     var design = _weapon.Design;
     _weapon.Position = -Bounds(_weapon).GetCenter();
     _table.AddChild(_weapon);
-    _label.Text = $"{design.Name}\n{design.About}\n\nLeft/Right: next   Up/Down: nearer   X: take apart   O: optic   Space: fire   T: turn   L: read the file again";
+    _label.Text = $"{design.Name}\n{design.About}\n\nLeft/Right: next   Up/Down: nearer   X: take apart   O: optic   P: what else goes on it   Space: fire   T: turn   L: read the file again";
   }
 
   public static Aabb Bounds(Weapon weapon) {
@@ -153,6 +160,11 @@ public partial class Demo : Node3D {
       case Key.T: _spins = !_spins; break;
       case Key.O:
         _optic = _optic + 1 < _optics.Length ? _optic + 1 : -1;
+        Show(_shown);
+        break;
+      case Key.P:
+        var at = _with.Length == 1 ? Array.IndexOf(_attachments, _with[0]) : -1;
+        _with = at + 1 < _attachments.Length ? [_attachments[at + 1]] : [];
         Show(_shown);
         break;
       case Key.L: Show(_shown); break;

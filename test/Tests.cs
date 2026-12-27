@@ -17,6 +17,7 @@ public partial class Tests : Node {
       Check("there are weapons", weapons.Count > 0);
       foreach (var (name, weapon) in weapons) { Weapon(name, weapon); }
       foreach (var (name, optic) in Files("res://demo/optics")) { Optic(name, optic, weapons.Values); }
+      foreach (var (name, part) in Files("res://demo/attachments")) { Attachment(name, part, weapons); }
       Moving(weapons["akm"]);
       Wrong();
     }
@@ -64,6 +65,36 @@ public partial class Tests : Node {
     static bool Weapon_(WeaponDesign weapon, WeaponDesign optic) {
       var eye = weapon.At(weapon.Points.Rail) + optic.At(optic.Points.Glass);
       return !Points(weapon.Whole(sights: false)).Any(point => point.Y > eye.Y - (optic.Points.GlassRadius * 0.0005f) && MathF.Abs(point.X - eye.X) < 0.01f);
+    }
+  }
+
+  private void Attachment(string name, WeaponDesign part, Dictionary<string, WeaponDesign> weapons) {
+    if (part.Fits is not { } fitting) {
+      Check($"{name} says where it goes", false);
+      return;
+    }
+    var fits = 0;
+    foreach (var (on, design) in weapons) {
+      if (design.Place(fitting) is not { } place) { continue; }
+      fits++;
+      var weapon = Fieldstrip.Weapon.Create(design);
+      var node = weapon.Attach(part)!;
+      var box = node.Transform * node.GetAabb();
+      Check($"{name} touches {on}", Points(design.Whole()).Any(point => box.Grow(0.03f).HasPoint(point)));
+      Check($"{name} on {on} is as it was made", place.Basis.Determinant() is > 0.99f and < 1.01f);
+      if (fitting == Fitting.Thread) {
+        Check($"{name} is around the end of {on}", box.Position.Z < design.At(design.Points.Muzzle).Z + 0.0005f && box.End.Z > design.At(design.Points.Muzzle).Z - 0.002f);
+        Near($"{name} is in line with the bore of {on}", box.GetCenter().X, design.At(design.Points.Muzzle).X, 0.001f);
+      }
+      if (fitting == Fitting.Under && design.Has(WeaponPart.Magazine)) { Check($"{name} is ahead of the magazine of {on}", box.Position.Z > design.At(design.Points.Well).Z); }
+      weapon.Free();
+    }
+    Check($"{name} fits some weapons", fits > 3);
+    if (weapons["pps-43"].Place(fitting) is null) { Check($"{name} does not go where there is no place for it", Fieldstrip.Weapon.Create(weapons["pps-43"]) is var bare && bare.Attach(part) is null && Freed(bare)); }
+
+    static bool Freed(Node node) {
+      node.Free();
+      return true;
     }
   }
 

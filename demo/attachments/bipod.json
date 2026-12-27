@@ -1,0 +1,16 @@
+{
+  "name": "Bipod",
+  "about": "Two legs to rest it on",
+  "fits": "under",
+  "points": {},
+  "parts": {
+    "body": [
+      { "slab": [[-20, 4], [-20, -8], [-14, -14], [14, -14], [20, -8], [20, 4]], "width": 32, "bevel": 3, "color": "dark" },
+      { "box": [0, -17, 0], "size": [46, 11, 17], "bevel": 2, "color": "steel" },
+      { "strut": [[19, -18, 0], [62, -138, 16]], "radius": 6.4, "mirror": true, "color": "dark" },
+      { "strut": [[56, -122, 14], [88, -212, 26]], "radius": 4.4, "mirror": true, "color": "steel" },
+      { "strut": [[58, -128, 15], [63, -141, 16.5]], "radius": 8, "mirror": true, "color": "dark" },
+      { "box": [89, -214, 26], "size": [17, 6, 24], "bevel": 2, "mirror": true, "color": "polymer" }
+    ]
+  }
+}

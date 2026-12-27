@@ -1,0 +1,16 @@
+{
+  "name": "Flashlight",
+  "about": "Light where it points",
+  "fits": "side",
+  "points": { "muzzle": [17, 0, 47] },
+  "parts": {
+    "body": [
+      { "box": [3, 0, 0], "size": [10, 15, 24], "bevel": 1, "color": "dark" },
+      { "tube": [[-42, 0], [-42, 9], [-38, 11], [20, 11], [28, 14], [47, 14], [47, 11.6], [43, 11.6]], "x": 17, "sides": 12, "color": "dark" },
+      { "rod": [42.4, 43.6], "radius": 11.8, "x": 17, "sides": 12, "color": "white" },
+      { "rod": [-45, -41], "radius": 6, "x": 17, "sides": 8, "color": "black" },
+      { "tube": [[-14, 11], [-14, 12.2], [-10, 12.2], [-10, 11]], "x": 17, "sides": 12, "color": "black" },
+      { "tube": [[10, 11], [10, 12.2], [14, 12.2], [14, 11]], "x": 17, "sides": 12, "color": "black" }
+    ]
+  }
+}

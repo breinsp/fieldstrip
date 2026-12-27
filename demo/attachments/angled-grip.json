@@ -1,0 +1,14 @@
+{
+  "name": "Angled grip",
+  "about": "A slope for the other hand to push against",
+  "fits": "under",
+  "points": { "support": [0, -20, -20] },
+  "parts": {
+    "body": [
+      { "slab": [[-74, 4], [-74, -5], [-20, -20], [12, -42], [22, -44], [30, -36], [38, -10], [42, -6], [42, 4]], "width": 31, "bevel": 5, "color": "polymer" },
+      { "slab": [[-10, -8], [14, -28], [22, -28], [28, -8]], "width": 31.8, "color": "black" },
+      { "slab": [[-62, -7], [-22, -18.5], [8, -39], [6, -42], [-23, -22], [-62, -10.5]], "width": 23, "color": "dark" },
+      { "box": [15.8, -1, -58], "size": [1.6, 5, 7], "mirror": true, "color": "steel" }
+    ]
+  }
+}

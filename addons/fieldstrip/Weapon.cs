@@ -34,6 +34,14 @@ public partial class Weapon : Node3D {
     return node;
   }
 
+  /// <summary>Puts a silencer, a grip, a light or the like where it goes; null if the weapon has no place for it.</summary>
+  public MeshInstance3D? Attach(WeaponDesign part) {
+    if (part.Fits is not { } fitting || Design.Place(fitting) is not { } place) { return null; }
+    var node = new MeshInstance3D { Name = fitting.ToString(), Mesh = part.Mesh(WeaponPart.Body), Transform = place };
+    AddChild(node);
+    return node;
+  }
+
   /// <summary>An optic by itself.</summary>
   public static Node3D Optic(WeaponDesign optic) {
     var node = new MeshInstance3D { Name = "Optic", Mesh = optic.Mesh(WeaponPart.Body) };

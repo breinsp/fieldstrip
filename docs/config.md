@@ -1,6 +1,6 @@
 # The files
 
-A weapon or an optic is one JSON file. Comments and trailing commas are allowed. A name that Fieldstrip does not know is an error.
+A weapon, an optic or anything else that goes onto a weapon is one JSON file. Comments and trailing commas are allowed. A name that Fieldstrip does not know is an error.
 
 Everything is in millimeters: **x** to the weapon's left, **y** up from the middle of the bore, **z** forward from the trigger.
 What comes out is in meters, with the middle of the right fist (`grip`) at the origin, +Y up and +Z forward.
@@ -9,6 +9,7 @@ What comes out is in meters, with the middle of the right fist (`grip`) at the o
 |---|---|
 | `name`, `about` | What it is called, and a line about it |
 | `length` | How long the real one is. Only the tests look at it |
+| `fits` | Of what goes onto weapons and is no optic: `thread`, `under` or `side`, the point its origin goes to |
 | `points` | Where things are, see below |
 | `colors` | More colors by name: `{ "smoke": "#4c3a24" }` |
 | `parts` | The solids of every part |
@@ -24,13 +25,17 @@ What comes out is in meters, with the middle of the right fist (`grip`) at the o
 | `butt` | The middle of the shoulder plate, or where a tube lies on the shoulder |
 | `post` | The tip of the front sight. One aims straight ahead through it |
 | `rail` | Where the bottom of an optic goes |
-| `muzzle` | |
+| `muzzle` | Where the round comes out, and of a light or a laser the light |
+| `thread` | Where a silencer or a muzzle brake begins. It goes over what is already there |
+| `under` | Where the top of a grip or a bipod goes |
+| `side`, `sideOut` | Where a light or a laser is held, and which way it sticks out from there. To the left if left out |
 | `port`, `portOut` | Where empty cases come out, and which way they fly |
 | `well`, `wellOut` | The origin of the magazine, or of a launcher's round, and which way it comes out |
 | `handle`, `travel` | The handle of the bolt, and how far it goes back (one number) |
 | `glass`, `glassRadius` | Of an optic: the glass one looks into. In a closed tube it has to be nearer to the eye than what closes it |
 
-For an optic, y is up from the rail and z forward from the middle of its clamp.
+For an optic, y is up from the rail and z forward from the middle of its clamp. For what goes to `thread` and `under`, the axes are those of the weapon.
+For what goes to `side`, x is away from the weapon.
 
 ## Parts
 

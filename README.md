@@ -38,6 +38,7 @@ godot --path .
 | **Drag, Up, Down** | Turn it, go nearer |
 | **X** | Take it apart, and put it together again |
 | **O** | The next optic |
+| **P** | The next silencer, grip, light and so on |
 | **Space** | Fire |
 | **L** | Read the file again, after you changed it |
 
@@ -48,6 +49,7 @@ godot --path .
 - **24 weapons** to start from: rifles, submachine guns, pistols, a shotgun, a machine gun, sniper rifles and
   launchers. They are drawn by hand from what is published about the real ones, and as long as those are.
 - **8 optics** that fit all of them, from a tiny reflex sight to a long scope. The glass is a mesh of its own, for a shader of yours.
+- **7 attachments**: a silencer, a muzzle brake, two grips, a bipod, a laser and a flashlight, for every weapon that has a place for them.
 - **Parts that move**: bolt or slide, pump, trigger, magazine, the round of a launcher.
 - **The same hand everywhere.** The middle of the right fist is at the origin of every weapon, so one hand holds them all.
   The other hand, the shoulder, the sight line, the muzzle, the port and the well are points in the file.
@@ -78,6 +80,7 @@ public partial class Main : Node3D {
 
     var scoped = Weapon.Create(WeaponDesign.Load("res://weapons/m4a1.json"), sights: false);
     scoped.Mount(WeaponDesign.Load("res://optics/holo.json"));
+    scoped.Attach(WeaponDesign.Load("res://attachments/silencer.json"));
     AddChild(scoped);
   }
 }
