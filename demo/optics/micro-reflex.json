@@ -1,0 +1,16 @@
+{
+  "name": "Micro reflex",
+  "about": "The smallest: a window on a plate",
+  // y is up from the rail, and z forward from the middle of the clamp
+  "points": { "glass": [0, 24, 14], "glassRadius": 11.5 },
+  "parts": {
+    "body": [
+      { "box": [0, 3, 0], "size": [26, 8, 48], "color": "dark", "bevel": 2 },
+      { "slab": [[-22, 6], [-20, 12], [4, 12], [10, 8], [10, 6]], "width": 24, "color": "polymer", "bevel": 2 },
+      { "slab": [[8, 6], [10, 36], [14, 39], [19, 39], [21, 6]], "width": 4, "color": "polymer", "x": 14, "bevel": 1, "mirror": true },
+      { "box": [0, 38.4, 15], "size": [31, 4, 9], "color": "polymer", "bevel": 1 },
+      { "box": [0, 9.4, 14], "size": [27, 5, 10], "color": "polymer" },
+      { "box": [-12.4, 9, -10], "size": [2, 5, 8], "color": "steel" }
+    ]
+  }
+}

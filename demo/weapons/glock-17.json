@@ -1,0 +1,48 @@
+{
+  "name": "Glock 17",
+  "about": "Pistol, 9×19 mm, 17 rounds",
+  "length": 204,
+  "points": {
+    "grip": [0, -70, -52.9], "gripUp": [0, 0.93, 0.37],
+    "support": [0, -72, -40.7], "supportAlong": [0, 0.93, 0.37],
+    "post": [0, 16, 100],
+    "rail": [0, 12, -62],
+    "muzzle": [0, 0, 110],
+    "port": [-8, 8, 20], "portOut": [-1, 0.5, 0],
+    "well": [0, -70, -52.9], "wellOut": [0, -0.93, -0.37],
+    "handle": [0, 0, -60], "travel": 38
+  },
+  "parts": {
+    "body": [
+      { "slab": [[-74, -16], [-84, -21], [-72, -36], [-75.6, -62], [-93, -112], [-89.5, -118], [-46.5, -118], [-26.3, -54], [-20, -36], [30, -35], [34, -30], [90, -30], [94, -24], [94, -15]], "width": 30, "bevel": 5, "color": "polymer" },
+      { "bar": [[-26.1, -46], [-16.1, -57], [32.2, -60], [37.5, -52], [37, -32]], "width": 11, "color": "polymer" },
+      { "box": [0, -32, 58], "size": [24, 5, 50], "color": "polymer" },
+      { "box": [12.6, -32, 50], "size": [1.4, 4, 5], "mirror": true, "repeat": { "count": 2, "step": [0, 0, 18] }, "color": "black" },
+      { "box": [15.2, -23, 4], "size": [2, 4, 24], "mirror": true, "color": "dark" },
+      { "box": [15.2, -52, -28.5], "size": [2, 7, 7], "mirror": true, "color": "dark" },
+      { "box": [15.2, -66, -54.2], "size": [1.4, 5, 24], "mirror": true, "repeat": { "count": 4, "step": [0, -12, -5] }, "color": "dark" },
+      { "barrel": [0, 110], "radius": 7.4, "bore": 4.5, "color": "steel" }
+    ],
+    "sights": [
+      { "box": [0, 13.5, 100], "size": [3.6, 5, 6], "color": "dark" },
+      { "box": [0, 14, 96.8], "size": [2, 2, 0.8], "color": "white" },
+      { "box": [6.2, 13, -62], "size": [7.6, 6, 6], "mirror": true, "color": "dark" },
+      { "box": [0, 11.5, -62], "size": [5, 3, 6], "color": "dark" },
+      { "box": [6, 13, -65.2], "size": [2, 2, 0.8], "mirror": true, "color": "white" }
+    ],
+    "bolt": [
+      { "slab": [[-77, -15], [-77, 11], [103, 11], [107, 6], [107, -15]], "width": 26, "bevel": 3, "color": "blued" },
+      { "box": [12.9, -3, -73], "size": [1, 21, 2.6], "mirror": true, "repeat": { "count": 6, "step": [0, 0, 6] }, "color": "black" },
+      { "box": [-7.4, 5.4, 20], "size": [12, 12, 32], "bevel": 2, "color": "steel" },
+      { "barrel": [98, 108], "radius": 4.6, "bore": 2, "y": -10.5, "color": "dark" }
+    ],
+    "trigger": [
+      { "bar": [[-3, -34], [-1.2, -45], [6.7, -55]], "width": 7, "thick": 4, "color": "dark" }
+    ],
+    "magazine": [
+      { "slab": [[-52, -24], [-82.6, -116], [-52.6, -116], [-22, -24]], "width": 22, "bevel": 2, "color": "dark" },
+      { "slab": [[-93.5, -117], [-94, -123], [-42, -123], [-44.5, -117]], "width": 29, "bevel": 2, "color": "polymer" },
+      { "box": [0, -21, -36], "size": [9, 8, 28], "bevel": 2, "color": "brass" }
+    ]
+  }
+}

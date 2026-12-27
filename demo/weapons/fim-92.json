@@ -1,0 +1,55 @@
+{
+  "name": "FIM-92 Stinger",
+  "about": "Anti-aircraft missile in its launch tube, 70 mm",
+  "length": 1520,
+  "points": {
+    "grip": [0, -120, -44], "gripUp": [0, 0.97, 0.24],
+    "support": [0, -96, 178],
+    "butt": [0, -44, -250],
+    "post": [36, 104, 330],
+    "rail": [0, 62, 40],
+    "muzzle": [0, 0, 640],
+    "well": [0, 0, 600], "wellOut": [0, 0, 1]
+  },
+  "parts": {
+    "body": [
+      // the tube with its bands and end caps
+      { "tube": [[-880, 0], [-880, 46], [-872, 50], [-836, 50], [-828, 42], [600, 42], [606, 50], [636, 50], [640, 46], [640, 37], [560, 37], [560, 0]], "sides": 14, "color": "olive" },
+      { "tube": [[-880.2, 0], [-880.1, 38], [-880, 42]], "sides": 14, "color": "black" },
+      { "tube": [[-560, 41], [-558, 45], [-530, 45], [-528, 41]], "sides": 14, "color": "dark" },
+      { "tube": [[-330, 41], [-326, 47], [-180, 47], [-176, 41]], "sides": 14, "color": "polymer" },
+      { "tube": [[420, 41], [422, 45], [446, 45], [448, 41]], "sides": 14, "color": "dark" },
+      { "box": [0, 42.4, -700], "size": [22, 2, 120], "color": "brass" },
+      // gripstock: housing, grip, the battery that is screwed in from below
+      { "slab": [[-92, -34], [-92, -66], [-70, -82], [236, -82], [268, -60], [268, -34]], "width": 50, "bevel": 7, "color": "olive" },
+      { "slab": [[-22, -80], [-66, -80], [-72, -108], [-88, -168], [-80, -176], [-48, -176], [-36, -122]], "width": 32, "bevel": 7, "color": "polymer" },
+      { "bar": [[-26, -82], [-22, -110], [40, -112], [54, -98], [56, -82]], "width": 14, "thick": 4, "color": "polymer" },
+      { "slab": [[112, -80], [112, -104], [124, -112], [232, -112], [240, -100], [244, -80]], "width": 44, "bevel": 8, "color": "polymer" },
+      { "strut": [[0, -78, 84], [0, -146, 84]], "radius": 19, "sides": 10, "color": "dark" },
+      { "strut": [[0, -146, 84], [0, -156, 84]], "radius": 14, "sides": 10, "color": "brass" },
+      // the antenna, folded out to the right, and the sight's arm on the left
+      { "box": [-58, 20, 330], "size": [34, 10, 40], "bevel": 2, "color": "dark" },
+      { "slab": [[250, -30], [250, 92], [262, 98], [398, 98], [410, 92], [410, -30]], "x": -76, "width": 8, "bevel": 2, "color": "olive" },
+      { "box": [-81, 4, 330], "size": [3, 5, 140], "repeat": { "count": 4, "step": [0, 22, 0] }, "color": "dark" },
+      { "box": [0, 46, 40], "size": [22, 18, 84], "bevel": 2, "color": "dark" },
+      { "rail": [0, 80], "y": 62, "color": "dark" }
+    ],
+    "sights": [
+      { "box": [34, 46, 180], "size": [16, 14, 340], "bevel": 3, "color": "dark" },
+      { "slab": [[318, 50], [322, 94], [338, 94], [342, 50]], "x": 36, "width": 12, "color": "dark" },
+      { "box": [36, 98, 330], "size": [2.6, 14, 3], "color": "dark" },
+      { "box": [50, 98, 330], "size": [3, 32, 14], "color": "dark" },
+      { "box": [22, 98, 330], "size": [3, 32, 14], "color": "dark" },
+      { "box": [36, 115, 330], "size": [31, 3, 14], "color": "dark" },
+      { "slab": [[14, 50], [18, 90], [30, 90], [34, 50]], "x": 36, "width": 24, "bevel": 2, "color": "dark" },
+      { "box": [43, 97, 24], "size": [9, 16, 5], "color": "dark" },
+      { "box": [29, 97, 24], "size": [9, 16, 5], "color": "dark" }
+    ],
+    "trigger": [ { "bar": [[-3, -82], [-2, -94], [6, -106]], "width": 8, "thick": 4, "color": "steel" } ],
+    "round": [
+      // the missile: motor, four small fins, seeker
+      { "tube": [[-300, 0], [-300, 33], [560, 33], [592, 27], [600, 20]], "sides": 12, "color": "darktan" },
+      { "tube": [[598, 21], [616, 17], [626, 8], [628, 0]], "sides": 12, "color": "black" }
+    ]
+  }
+}

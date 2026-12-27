@@ -1,0 +1,62 @@
+{
+  "name": "Barrett M82A1",
+  "about": "Heavy sniper rifle, .50 BMG, 10 rounds, with the short barrel",
+  "length": 1220,
+  "points": {
+    "grip": [0, -90, -54], "gripUp": [0, 0.94, 0.34],
+    "support": [0, -36, 290],
+    "butt": [0, -38, -376],
+    "post": [0, 74, 372],
+    "rail": [0, 50, 40],
+    "muzzle": [0, 0, 844],
+    "port": [-26, 10, 120],
+    "well": [0, -110, 124], "wellOut": [0, -1, 0],
+    "handle": [-44, 2, 92], "travel": 110
+  },
+  "parts": {
+    "body": [
+      // upper and lower receiver, the full length
+      { "slab": [[-348, -14], [-348, 24], [-336, 38], [410, 38], [424, 22], [424, -14]], "width": 48, "bevel": 9, "color": "blued" },
+      { "rail": [-90, 296], "y": 50, "color": "dark" },
+      { "slab": [[-352, -12], [-352, -48], [-120, -44], [-90, -58], [58, -58], [70, -84], [182, -84], [194, -52], [400, -44], [414, -30], [414, -12]], "width": 44, "bevel": 5, "color": "dark" },
+      { "box": [-24, 10, 120], "size": [2, 26, 104], "color": "black" },
+      { "box": [24, 14, 230], "size": [2, 13, 26], "mirror": true, "repeat": { "count": 4, "step": [0, 0, 44] }, "color": "black" },
+      { "box": [22.4, -30, -320], "size": [2, 7, 7], "mirror": true, "color": "steel" },
+      { "box": [22.4, -30, 210], "size": [2, 7, 7], "mirror": true, "color": "steel" },
+      { "box": [22.6, -34, -210], "size": [2, 5, 150], "mirror": true, "color": "blued" },
+      { "slab": [[-376, 26], [-376, -100], [-366, -106], [-350, -100], [-346, -46], [-346, 28]], "width": 46, "bevel": 6, "color": "polymer" },
+      { "slab": [[-24, -56], [-68, -56], [-76, -84], [-98, -142], [-88, -152], [-58, -152], [-40, -100]], "width": 32, "bevel": 7, "color": "polymer" },
+      { "bar": [[-28, -58], [-24, -84], [36, -86], [50, -74], [54, -58]], "width": 14, "thick": 4, "color": "dark" },
+      // barrel with its flutes, and the big arrowhead of a brake
+      { "tube": [[420, 0], [420, 19], [450, 18], [470, 15], [752, 13]], "color": "blued" },
+      { "box": [13, 0, 600], "size": [2.6, 5, 210], "mirror": true, "color": "black" },
+      { "slab": [[744, -16], [744, 16], [762, 20], [840, 16], [844, 12], [844, -12], [840, -16], [762, -20]], "width": 30, "bevel": 4, "color": "dark" },
+      { "slab": [[752, -15], [744, 15], [778, 15], [786, -15]], "x": 19, "width": 24, "mirror": true, "bevel": 2, "color": "dark" },
+      { "slab": [[798, -14], [790, 14], [820, 14], [828, -14]], "x": 17, "width": 22, "mirror": true, "bevel": 2, "color": "dark" },
+      { "rod": [843.4, 844], "radius": 7, "color": "black" },
+      // bipod
+      { "box": [0, -48, 386], "size": [54, 14, 24], "bevel": 2, "color": "dark" },
+      { "strut": [[22, -50, 386], [104, -262, 424]], "radius": 7, "mirror": true, "color": "blued" },
+      { "box": [106, -266, 425], "size": [22, 7, 26], "mirror": true, "color": "dark" }
+    ],
+    "sights": [
+      { "slab": [[358, 36], [362, 56], [382, 56], [388, 36]], "width": 18, "bevel": 2, "color": "dark" },
+      { "box": [0, 64, 372], "size": [2.6, 20, 3], "color": "dark" },
+      { "slab": [[364, 54], [365, 79], [379, 79], [380, 54]], "x": 8.6, "width": 3, "mirror": true, "color": "dark" },
+      { "slab": [[-142, 36], [-138, 58], [-118, 58], [-112, 36]], "width": 22, "bevel": 2, "color": "dark" },
+      { "box": [6.6, 65, -128], "size": [8, 18, 5], "mirror": true, "color": "dark" },
+      { "box": [0, 62, -128], "size": [6, 13, 5], "color": "dark" }
+    ],
+    "bolt": [
+      { "box": [-24.2, 10, 118], "size": [3, 20, 96], "color": "steel" },
+      { "box": [-36, 2, 92], "size": [26, 10, 14], "bevel": 2, "color": "steel" }
+    ],
+    "trigger": [ { "bar": [[-3, -58], [-2, -69], [6, -80]], "width": 8, "thick": 4, "color": "steel" } ],
+    "magazine": [
+      { "slab": [[76, -56], [76, -184], [84, -190], [174, -182], [174, -56]], "width": 34, "bevel": 3, "color": "dark" },
+      { "box": [0, -136, 100], "size": [36, 80, 6], "repeat": { "count": 3, "step": [0, 0, 24] }, "color": "blued" },
+      { "slab": [[72, -184], [74, -196], [180, -187], [180, -176]], "width": 38, "bevel": 2, "color": "blued" },
+      { "box": [0, -50, 118], "size": [18, 15, 74], "bevel": 4, "color": "brass" }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "M4A1",
+  "about": "Carbine, 5.56×45 mm, 30 rounds",
+  "length": 838,
+  "points": {
+    "grip": [0, -82, -52], "gripUp": [0, 0.92, 0.38],
+    "support": [0, -8, 205],
+    "butt": [0, -46, -330],
+    "post": [0, 66, 334],
+    "rail": [0, 37, -14],
+    "muzzle": [0, 0, 508],
+    "port": [-16, 4, 74],
+    "well": [0, -120, 86], "wellOut": [0, -1, 0],
+    "handle": [0, 22, -84], "travel": 50
+  },
+  "parts": {
+    "body": [
+      // upper receiver
+      { "slab": [[-76, -13], [-76, 18], [-68, 27], [112, 27], [118, 20], [118, -13]], "width": 38, "bevel": 7, "color": "dark" },
+      { "rail": [-70, 116], "y": 37, "color": "dark" },
+      { "box": [-18.6, 2, 74], "size": [2, 16, 52], "color": "black" },
+      { "slab": [[46, -8], [46, -14], [102, -14], [102, -8]], "x": -20, "width": 3, "color": "dark" },
+      { "slab": [[22, -8], [30, 12], [42, 10], [42, -8]], "x": -20, "width": 6, "bevel": 1, "color": "dark" },
+      { "rod": [-30, -18], "radius": 7, "x": -20, "y": 8, "sides": 6, "color": "dark" },
+      // lower receiver with the well
+      { "slab": [[-78, -10], [-78, -32], [-60, -44], [40, -44], [46, -76], [118, -80], [118, -10]], "width": 30, "bevel": 3, "color": "blued" },
+      { "slab": [[44, -72], [44, -80], [121, -84], [121, -76]], "width": 33, "bevel": 2, "color": "blued" },
+      { "box": [15.4, -30, -30], "size": [3, 6, 22], "mirror": true, "color": "steel" },
+      { "box": [-15.6, -40, 34], "size": [4, 8, 9], "color": "steel" },
+      { "box": [15.6, -28, 36], "size": [3, 26, 9], "color": "dark" },
+      { "box": [15.4, -18, -66], "size": [2, 6, 6], "mirror": true, "color": "steel" },
+      { "box": [15.4, -20, 110], "size": [2, 6, 6], "mirror": true, "color": "steel" },
+      { "slab": [[-26, -42], [-66, -42], [-74, -66], [-104, -128], [-96, -138], [-70, -144], [-52, -98], [-44, -90], [-46, -82], [-38, -70]], "width": 29, "bevel": 6, "color": "polymer" },
+      { "bar": [[-30, -45], [-26, -68], [28, -70], [40, -60], [42, -46]], "width": 12, "color": "blued" },
+      // buffer tube and stock
+      { "rod": [-226, -74], "radius": 15, "color": "dark" },
+      { "slab": [[-330, 20], [-330, -112], [-318, -116], [-308, -104], [-206, -34], [-168, -30], [-162, 4], [-170, 20]], "width": 34, "bevel": 6, "color": "polymer" },
+      { "slab": [[-312, -24], [-312, -78], [-238, -28]], "width": 35, "color": "black" },
+      { "box": [0, -46, -327.5], "size": [32, 122, 5], "bevel": 1, "color": "dark" },
+      { "bar": [[-228, -40], [-180, -38], [-168, -30]], "width": 14, "thick": 5, "color": "dark" },
+      // handguard with its ribs, front sight tower, barrel
+      { "rod": [116, 126], "radius": 30, "color": "dark" },
+      { "loft": [[124, -31, 29, 58, 17], [292, -27, 25, 50, 15]], "color": "polymer" },
+      { "box": [0, 0, 140], "size": [60, 26, 5], "repeat": { "count": 9, "step": [0, 0, 17] }, "color": "dark" },
+      { "rod": [290, 298], "radius": 27, "color": "dark" },
+      { "rod": [296, 470], "radius": 8, "color": "blued" },
+      { "slab": [[312, -14], [312, 12], [326, 44], [344, 44], [350, 12], [350, -14]], "width": 14, "bevel": 2, "color": "dark" },
+      { "slab": [[322, 12], [331, 36], [338, 36], [340, 12]], "width": 15, "color": "black" },
+      { "bar": [[322, -12], [326, -26], [336, -26], [340, -12]], "width": 5, "color": "dark" },
+      { "rod": [376, 410], "radius": 6.4, "color": "dark" },
+      { "barrel": [464, 508], "radius": 11, "bore": 5, "color": "blued" },
+      { "box": [10.6, 0, 488], "size": [1.4, 4, 24], "mirror": true, "color": "black" }
+    ],
+    "sights": [
+      { "box": [0, 54, 334], "size": [2.4, 24, 2.6], "color": "dark" },
+      { "slab": [[326, 42], [328, 70], [340, 70], [342, 42]], "x": 8.5, "width": 2.8, "mirror": true, "color": "dark" },
+      { "slab": [[-66, 36], [-66, 52], [-36, 52], [-30, 36]], "width": 22, "bevel": 2, "color": "dark" },
+      { "box": [6.6, 59, -56], "size": [8, 14, 5], "mirror": true, "color": "dark" },
+      { "box": [0, 56, -56], "size": [6, 9, 5], "color": "dark" }
+    ],
+    "bolt": [
+      { "box": [-19.0, 3, 72], "size": [2.6, 11, 46], "color": "steel" },
+      { "box": [0, 22, -80], "size": [32, 7, 9], "bevel": 2, "color": "dark" }
+    ],
+    "trigger": [ { "bar": [[-3, -44], [-2, -54], [5, -65]], "width": 7, "thick": 4, "color": "steel" } ],
+    "magazine": [
+      { "slab": [[52, -46], [52, -110], [58, -152], [72, -204], [134, -188], [121, -146], [114, -106], [114, -46]], "width": 22, "bevel": 3, "color": "blued" },
+      { "bar": [[70, -86], [71, -116], [77, -154], [87, -190]], "width": 24, "thick": 5, "color": "dark" },
+      { "bar": [[94, -86], [95, -114], [101, -148], [112, -184]], "width": 24, "thick": 5, "color": "dark" },
+      { "slab": [[68, -202], [70, -210], [137, -193], [135, -185]], "width": 25, "bevel": 2, "color": "polymer" },
+      { "box": [0, -43, 82], "size": [8, 8, 50], "bevel": 2, "color": "brass" }
+    ]
+  }
+}

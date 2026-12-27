@@ -1,0 +1,78 @@
+{
+  "name": "Mk 48",
+  "about": "Machine gun, 7.62×51 mm, belt of 100 rounds from a box",
+  "length": 1010,
+  "points": {
+    "grip": [0, -96, -52], "gripUp": [0, 0.94, 0.34],
+    "support": [0, -26, 240],
+    "butt": [0, -40, -330],
+    "post": [0, 74, 440],
+    "rail": [0, 58, 30],
+    "muzzle": [0, 0, 680],
+    "port": [-26, -14, 74], "portOut": [-1, -0.6, 0],
+    "well": [0, -112, 84], "wellOut": [0, -1, 0],
+    "handle": [-34, 2, 120], "travel": 70
+  },
+  "parts": {
+    "body": [
+      { "slab": [[-112, -52], [-112, 20], [-100, 28], [196, 28], [196, -44], [30, -52]], "width": 44, "bevel": 3, "color": "blued" },
+      { "slab": [[-60, 26], [-54, 44], [8, 48], [148, 48], [164, 28]], "width": 42, "bevel": 6, "color": "dark" },
+      { "rail": [-40, 146], "y": 58, "color": "dark" },
+      { "box": [22.4, -34, 40], "size": [1.6, 5, 5], "mirror": true, "repeat": { "count": 5, "step": [0, 0, 32] }, "color": "steel" },
+      { "box": [-22.4, 2, 90], "size": [1.6, 7, 180], "color": "black" },
+      { "box": [-22.6, -20, 74], "size": [1.6, 18, 60], "color": "black" },
+      { "box": [24, 20, 84], "size": [10, 22, 78], "bevel": 2, "color": "dark" },
+      // grip, guard, stock
+      { "slab": [[-24, -50], [-70, -50], [-78, -80], [-98, -140], [-90, -150], [-60, -150], [-42, -96]], "width": 31, "bevel": 7, "color": "polymer" },
+      { "bar": [[-28, -52], [-24, -80], [30, -80], [40, -68], [42, -52]], "width": 14, "thick": 4, "color": "polymer" },
+      { "loft": [[-326, -104, 16, 38, 8], [-268, -84, 20, 38, 9], [-190, -46, 24, 40, 9], [-112, -48, 24, 42, 5]], "color": "polymer" },
+      { "slab": [[-262, -58], [-262, -14], [-214, -12], [-190, -24]], "width": 41, "color": "black" },
+      { "box": [0, -44, -328], "size": [36, 122, 6], "bevel": 1, "color": "dark" },
+      // handguard, carrying handle
+      { "slab": [[192, -46], [192, 14], [330, 14], [330, -36], [318, -46]], "width": 54, "bevel": 8, "color": "polymer" },
+      { "box": [26.8, 2, 226], "size": [2, 6, 22], "mirror": true, "repeat": { "count": 3, "step": [0, 0, 34] }, "color": "black" },
+      { "box": [0, -48, 210], "size": [21, 5, 9], "repeat": { "count": 7, "step": [0, 0, 16] }, "color": "dark" },
+      { "bar": [[196, 14], [200, 52], [212, 62], [262, 64]], "width": 9, "thick": 8, "color": "dark" },
+      { "rod": [214, 300], "radius": 9, "y": 66, "color": "polymer" },
+      // barrel with its gas tube
+      { "rod": [190, 640], "radius": 10.5, "color": "blued" },
+      { "slab": [[210, 10], [210, 20], [420, 18], [420, 10]], "width": 30, "bevel": 3, "color": "dark" },
+      { "rod": [326, 428], "radius": 8, "y": -26, "color": "dark" },
+      { "slab": [[416, -36], [416, 14], [430, 30], [452, 30], [456, 12], [456, -36]], "width": 22, "bevel": 3, "color": "dark" },
+      { "barrel": [628, 680], "radius": 13, "bore": 6, "color": "dark" },
+      { "box": [12.4, 0, 646], "size": [1.6, 5, 24], "mirror": true, "color": "black" },
+      // bipod
+      { "box": [0, -40, 404], "size": [40, 14, 20], "bevel": 2, "color": "dark" },
+      { "strut": [[16, -42, 404], [92, -262, 448]], "radius": 6.5, "mirror": true, "color": "blued" },
+      { "strut": [[70, -198, 435], [94, -268, 449]], "radius": 8.5, "mirror": true, "color": "dark" },
+      { "box": [95, -270, 450], "size": [22, 6, 30], "mirror": true, "color": "dark" }
+    ],
+    "sights": [
+      { "box": [0, 52, 440], "size": [2.6, 44, 3], "color": "dark" },
+      { "slab": [[430, 28], [433, 79], [447, 79], [450, 28]], "x": 9, "width": 3, "mirror": true, "color": "dark" },
+      { "slab": [[-56, 42], [-54, 58], [-30, 60], [-26, 44]], "width": 24, "bevel": 2, "color": "dark" },
+      { "box": [7, 66, -46], "size": [9, 16, 5], "mirror": true, "color": "dark" },
+      { "box": [0, 63, -46], "size": [6, 11, 5], "color": "dark" }
+    ],
+    "bolt": [
+      { "box": [-33, 2, 120], "size": [22, 9, 12], "bevel": 2, "color": "steel" }
+    ],
+    "trigger": [ { "bar": [[-3, -52], [-2, -63], [6, -74]], "width": 8, "thick": 4, "color": "steel" } ],
+    "magazine": [
+      { "slab": [[22, -56], [22, -172], [30, -180], [140, -180], [148, -172], [148, -56]], "width": 96, "bevel": 6, "color": "olive" },
+      { "slab": [[18, -54], [18, -66], [152, -66], [152, -54]], "width": 101, "bevel": 2, "color": "darktan" },
+      { "box": [48, -120, 85], "size": [2, 70, 8], "mirror": true, "repeat": { "count": 1, "step": [0, 0, 0] }, "color": "darktan" },
+      // the belt, out of the box and up into the left side
+      { "box": [44, -48, 84], "size": [12, 9, 60], "color": "brass" },
+      { "box": [50, -36, 84], "size": [12, 9, 60], "color": "brass" },
+      { "box": [53, -24, 84], "size": [12, 9, 60], "color": "brass" },
+      { "box": [52, -12, 84], "size": [12, 9, 60], "color": "brass" },
+      { "box": [48, 0, 84], "size": [12, 9, 60], "color": "brass" },
+      { "box": [41, 11, 84], "size": [12, 9, 60], "color": "brass" },
+      { "box": [32, 20, 84], "size": [12, 9, 60], "color": "brass" },
+      { "strut": [[44, -48, 112], [44, -48, 128]], "radius": 4, "color": "copper" },
+      { "strut": [[53, -24, 112], [53, -24, 128]], "radius": 4, "color": "copper" },
+      { "strut": [[48, 0, 112], [48, 0, 128]], "radius": 4, "color": "copper" }
+    ]
+  }
+}

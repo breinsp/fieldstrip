@@ -1,0 +1,17 @@
+{
+  "name": "Reflex sight",
+  "about": "Open sight with a round window",
+  // y is up from the rail, and z forward from the middle of the clamp
+  "points": { "glass": [0, 38, 34], "glassRadius": 14 },
+  "parts": {
+    "body": [
+      { "box": [0, 2, -1.0], "size": [26, 9, 82], "color": "dark", "bevel": 2 },
+      { "box": [-15, 0, -1.0], "size": [5, 7, 14], "color": "steel", "bevel": 1 },
+      { "slab": [[-44, 5], [-40, 16], [22, 16], [30, 24], [42, 24], [42, 5]], "width": 26, "color": "polymer", "bevel": 4 },
+      { "tube": [[30, 14], [30, 18], [39, 18], [39, 14], [30, 14]], "y": 38, "sides": 12, "color": "polymer" },
+      { "slab": [[24, 16], [30, 30], [40, 30], [42, 16]], "width": 5, "color": "polymer", "x": 15.5, "mirror": true },
+      { "box": [0, 17, -26], "size": [12, 3, 16], "color": "dark", "bevel": 1 },
+      { "box": [-13.4, 11, -8], "size": [3, 8, 12], "color": "steel", "bevel": 1 }
+    ]
+  }
+}

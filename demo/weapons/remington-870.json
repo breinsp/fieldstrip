@@ -1,0 +1,56 @@
+{
+  "name": "Remington 870",
+  "about": "Pump-action shotgun, 12 gauge, 7 shells in the tube",
+  "length": 980,
+  "points": {
+    "grip": [0, -80, -52], "gripUp": [0, 0.92, 0.38],
+    "support": [0, -28, 362],
+    "butt": [0, -48, -356],
+    "post": [0, 32, 606],
+    "rail": [0, 38, 40],
+    "muzzle": [0, 0, 624],
+    "port": [-19, 2, 76],
+    "handle": [0, -28, 362], "travel": 90
+  },
+  "parts": {
+    "body": [
+      { "slab": [[-92, -28], [-84, 8], [-70, 22], [150, 22], [150, -42], [-64, -42]], "width": 38, "bevel": 6, "color": "blued" },
+      { "rail": [-30, 120], "y": 34, "color": "dark" },
+      { "box": [-18.8, 2, 76], "size": [2, 20, 74], "color": "black" },
+      { "box": [0, -42, 84], "size": [22, 2, 78], "color": "black" },
+      { "box": [18.6, -26, -22], "size": [2, 6, 6], "mirror": true, "color": "steel" },
+      { "box": [18.6, -26, 48], "size": [2, 6, 6], "mirror": true, "color": "steel" },
+      { "bar": [[-30, -44], [-26, -72], [34, -74], [48, -62], [50, -42]], "width": 15, "thick": 4, "color": "polymer" },
+      { "slab": [[-22, -40], [-66, -40], [-76, -66], [-104, -126], [-96, -136], [-66, -140], [-44, -86]], "width": 31, "bevel": 7, "color": "polymer" },
+      // stock
+      { "loft": [[-350, -114, 8, 38, 9], [-240, -76, 8, 38, 9], [-150, -44, 8, 36, 9], [-84, -38, 12, 36, 7]], "color": "polymer" },
+      { "slab": [[-356, 6], [-356, -112], [-344, -116], [-344, 10]], "width": 40, "bevel": 3, "color": "dark" },
+      { "box": [19.4, -56, -314], "size": [1.6, 84, 4], "mirror": true, "repeat": { "count": 2, "step": [0, 0, 12] }, "color": "dark" },
+      // barrel over the magazine tube
+      { "rod": [148, 616], "radius": 11.6, "color": "blued" },
+      { "barrel": [600, 624], "radius": 11.8, "bore": 9.2, "color": "blued" },
+      { "rod": [148, 540], "radius": 12.4, "y": -28, "color": "blued" },
+      { "rod": [536, 562], "radius": 14, "y": -28, "color": "dark" },
+      { "slab": [[510, -42], [510, 13], [528, 13], [528, -42]], "width": 17, "bevel": 3, "color": "dark" }
+    ],
+    "sights": [
+      { "slab": [[590, 10], [600, 22], [616, 22], [618, 10]], "width": 9, "color": "dark" },
+      { "box": [0, 26, 606], "size": [3, 12, 4], "color": "brass" },
+      { "box": [0, 36, -14], "size": [20, 6, 14], "color": "dark" },
+      { "box": [6.4, 37, -14], "size": [7.4, 10, 5], "mirror": true, "color": "dark" }
+    ],
+    "bolt": [
+      { "box": [-19.2, 2, 74], "size": [2.6, 17, 66], "color": "steel" }
+    ],
+    "pump": [
+      { "loft": [[276, -48, -4, 40, 11], [290, -52, -2, 46, 13], [434, -52, -2, 46, 13], [448, -47, -6, 38, 11]], "color": "polymer" },
+      { "box": [23, -28, 304], "size": [1.6, 24, 5], "mirror": true, "repeat": { "count": 9, "step": [0, 0, 14.5] }, "color": "dark" },
+      { "box": [15, -30, 210], "size": [3, 7, 140], "mirror": true, "color": "steel" }
+    ],
+    "trigger": [ { "bar": [[-3, -44], [-2, -56], [6, -67]], "width": 8, "thick": 4, "color": "steel" } ],
+    "spare": [
+      { "rod": [-34, -18], "radius": 10.6, "color": "brass" },
+      { "rod": [-18, 34], "radius": 10, "color": "red" }
+    ]
+  }
+}

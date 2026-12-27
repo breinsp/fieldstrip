@@ -1,0 +1,18 @@
+{
+  "name": "Holographic sight",
+  "about": "A wide window under a steel hood",
+  // y is up from the rail, and z forward from the middle of the clamp
+  "points": { "glass": [0, 37, 20], "glassRadius": 15 },
+  "parts": {
+    "body": [
+      { "box": [0, 2, -1.0], "size": [26, 9, 90], "color": "dark", "bevel": 2 },
+      { "box": [-15, 0, -1.0], "size": [5, 7, 14], "color": "steel", "bevel": 1 },
+      { "slab": [[-50, 6], [-50, 18], [-44, 22], [8, 22], [14, 18], [46, 18], [46, 6]], "width": 38, "color": "polymer", "bevel": 4 },
+      { "slab": [[8, 16], [10, 54], [14, 58], [36, 58], [42, 50], [44, 16]], "width": 4, "color": "dark", "x": 19, "bevel": 1, "mirror": true },
+      { "box": [0, 56.6, 25], "size": [41, 4, 22], "color": "dark", "bevel": 1 },
+      { "box": [0, 20, 24], "size": [36, 5, 32], "color": "dark" },
+      { "box": [0, 20, -50], "size": [20, 7, 3], "color": "dark" },
+      { "box": [-19.4, 13, -18], "size": [2, 7, 18], "color": "steel", "bevel": 1 }
+    ]
+  }
+}

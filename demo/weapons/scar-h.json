@@ -1,0 +1,66 @@
+{
+  "name": "FN SCAR-H",
+  "about": "Battle rifle, 7.62×51 mm, 20 rounds",
+  "length": 965,
+  "points": {
+    "grip": [0, -86, -52], "gripUp": [0, 0.92, 0.38],
+    "support": [0, -10, 205],
+    "butt": [0, -40, -370],
+    "post": [0, 74, 312],
+    "rail": [0, 47, -20],
+    "muzzle": [0, 0, 595],
+    "port": [-22, 8, 98],
+    "well": [0, -110, 104], "wellOut": [0, -1, 0],
+    "handle": [30, 22, 150], "travel": 60
+  },
+  "parts": {
+    "body": [
+      // the long upper receiver with rails all round
+      { "slab": [[-122, -16], [-122, 26], [-112, 37], [338, 37], [338, -16]], "width": 44, "bevel": 8, "color": "tan" },
+      { "rail": [-116, 336], "y": 47, "color": "dark" },
+      { "slab": [[140, -14], [140, -34], [150, -40], [338, -40], [338, -14]], "width": 36, "bevel": 5, "color": "tan" },
+      { "box": [0, -42, 160], "size": [21, 5, 9], "repeat": { "count": 11, "step": [0, 0, 16.4] }, "color": "dark" },
+      { "box": [24, 2, 262], "size": [6, 18, 140], "mirror": true, "color": "dark" },
+      { "box": [21.6, 22, 40], "size": [1.6, 6, 210], "mirror": true, "color": "black" },
+      { "box": [-21.6, 6, 98], "size": [2, 20, 72], "color": "black" },
+      { "box": [21.8, -4, 250], "size": [1.6, 9, 20], "mirror": true, "repeat": { "count": 1, "step": [0, 0, 0] }, "color": "black" },
+      // lower receiver
+      { "slab": [[-116, -14], [-116, -34], [-70, -46], [54, -46], [62, -80], [152, -80], [152, -14]], "width": 34, "bevel": 4, "color": "darktan" },
+      { "box": [17.4, -32, -34], "size": [3, 7, 24], "mirror": true, "color": "dark" },
+      { "box": [17.4, -36, 44], "size": [3, 12, 10], "mirror": true, "color": "dark" },
+      { "slab": [[-24, -44], [-66, -44], [-76, -72], [-104, -132], [-96, -142], [-68, -146], [-42, -88]], "width": 30, "bevel": 7, "color": "darktan" },
+      { "bar": [[-28, -47], [-24, -72], [38, -74], [54, -62], [56, -48]], "width": 14, "thick": 4, "color": "darktan" },
+      // the folding stock with its cheek piece
+      { "slab": [[-150, -30], [-150, 28], [-118, 28], [-118, -34]], "width": 36, "bevel": 5, "color": "darktan" },
+      { "slab": [[-330, 20], [-330, -12], [-304, -40], [-244, -40], [-226, -18], [-148, -18], [-148, 24], [-300, 24]], "width": 34, "bevel": 7, "color": "tan" },
+      { "slab": [[-290, 22], [-290, 40], [-276, 46], [-176, 46], [-164, 24]], "width": 30, "bevel": 6, "color": "tan" },
+      { "slab": [[-356, 26], [-364, 18], [-364, -96], [-352, -110], [-326, -108], [-320, -84], [-306, -50], [-300, -36], [-300, 24]], "width": 36, "bevel": 7, "color": "tan" },
+      { "slab": [[-370, 22], [-370, -100], [-361, -108], [-361, 26]], "width": 34, "bevel": 2, "color": "polymer" },
+      // barrel, gas block, brake
+      { "rod": [330, 560], "radius": 9, "color": "blued" },
+      { "slab": [[342, -12], [342, 30], [386, 30], [394, 20], [394, -12]], "width": 24, "bevel": 4, "color": "dark" },
+      { "rod": [392, 406], "radius": 6, "y": 19, "color": "steel" },
+      { "barrel": [540, 595], "radius": 12, "bore": 6, "color": "blued" },
+      { "box": [11.6, 0, 560], "size": [1.6, 9, 5], "mirror": true, "repeat": { "count": 3, "step": [0, 0, 11] }, "color": "black" }
+    ],
+    "sights": [
+      { "slab": [[298, 46], [300, 58], [324, 58], [328, 46]], "width": 20, "bevel": 2, "color": "dark" },
+      { "box": [0, 65, 312], "size": [2.4, 18, 2.6], "color": "dark" },
+      { "slab": [[304, 56], [306, 78], [318, 78], [320, 56]], "x": 8.5, "width": 2.8, "mirror": true, "color": "dark" },
+      { "slab": [[-104, 46], [-104, 58], [-78, 58], [-74, 46]], "width": 22, "bevel": 2, "color": "dark" },
+      { "box": [6.7, 65, -92], "size": [8.4, 18, 5], "mirror": true, "color": "dark" },
+      { "box": [0, 62.5, -92], "size": [6, 13, 5], "color": "dark" }
+    ],
+    "bolt": [
+      { "box": [-22.0, 6, 96], "size": [2.6, 13, 64], "color": "steel" },
+      { "box": [29, 22, 150], "size": [22, 8, 12], "bevel": 2, "color": "dark" }
+    ],
+    "trigger": [ { "bar": [[-3, -46], [-2, -57], [6, -68]], "width": 7, "thick": 4, "color": "steel" } ],
+    "magazine": [
+      { "slab": [[66, -46], [66, -120], [72, -186], [153, -178], [147, -116], [147, -46]], "width": 25, "bevel": 3, "color": "darktan" },
+      { "box": [0, -128, 86], "size": [27, 74, 5], "repeat": { "count": 3, "step": [0, 0, 20] }, "color": "tan" },
+      { "slab": [[69, -184], [70, -194], [157, -186], [156, -176]], "width": 28, "bevel": 2, "color": "dark" },
+      { "box": [0, -43, 104], "size": [10, 9, 68], "bevel": 2, "color": "brass" }
+    ]
+  }
+}

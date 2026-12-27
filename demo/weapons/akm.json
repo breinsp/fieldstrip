@@ -1,0 +1,78 @@
+{
+  "name": "AKM",
+  "about": "Assault rifle, 7.62×39 mm, 30 rounds",
+  "length": 880,
+  "points": {
+    "grip": [0, -86, -58], "gripUp": [0, 0.92, 0.38],
+    "support": [0, -14, 215],
+    "butt": [0, -62, -335],
+    "post": [0, 51, 486],
+    "rail": [0, 46, -27],
+    "muzzle": [0, 0, 545],
+    "port": [-15, 16, 66],
+    "well": [0, -106, 88], "wellOut": [0, -0.94, 0.34],
+    "handle": [-28, 12, 62], "travel": 45
+  },
+  "parts": {
+    "body": [
+      // the receiver, its cover with the ribs, and what is on its side
+      { "slab": [[-118, -34], [146, -34], [146, 10], [-118, 10]], "width": 33, "bevel": 2, "color": "blued" },
+      { "slab": [[-114, 5], [-114, 19], [-101, 30], [92, 30], [92, 5]], "width": 31, "bevel": 7, "color": "blued" },
+      { "box": [0, 30, -84], "size": [19, 2.6, 7], "repeat": { "count": 6, "step": [0, 0, 22] }, "color": "dark" },
+      { "box": [-15.4, 16, 56], "size": [1.6, 13, 62], "color": "black" },
+      { "slab": [[-76, -9], [-66, 7], [40, 4], [40, -1], [-58, -3], [-64, -11]], "x": -17.6, "width": 2.4, "color": "dark" },
+      { "box": [16.7, -7, -104], "size": [1.4, 5, 5], "mirror": true, "color": "dark" },
+      { "box": [16.7, -24, -16], "size": [1.4, 5, 5], "mirror": true, "color": "dark" },
+      { "box": [16.7, -2, 128], "size": [1.4, 5, 5], "mirror": true, "color": "dark" },
+      { "box": [16.7, -24, 128], "size": [1.4, 5, 5], "mirror": true, "color": "dark" },
+      { "box": [16.6, -20, 80], "size": [1.4, 14, 36], "mirror": true, "color": "dark" },
+      // grip and trigger guard
+      { "slab": [[-28, -33], [-68, -33], [-80, -64], [-108, -126], [-100, -137], [-76, -144], [-48, -84]], "width": 30, "bevel": 7, "color": "darkwood" },
+      { "bar": [[-30, -34], [-27, -62], [24, -62], [33, -53], [35, -34]], "width": 14, "color": "blued" },
+      { "slab": [[37, -33], [45, -33], [43, -58], [36, -53]], "width": 6, "color": "blued" },
+      // stock
+      { "loft": [[-330, -113, 1, 37, 8], [-250, -76, 2, 37, 9], [-165, -37, 6, 34, 9], [-117, -28, 9, 30, 7]], "color": "wood" },
+      { "loft": [[-335, -112, -1, 35, 7], [-329, -115, 3, 39, 8]], "color": "dark" },
+      // handguard and gas tube
+      { "slab": [[92, 3], [92, 36], [118, 41], [152, 37], [152, -8]], "width": 28, "bevel": 3, "color": "dark" },
+      { "loft": [[146, -26, 13, 36, 9], [176, -30, 15, 46, 12], [270, -28, 15, 45, 12], [306, -22, 13, 36, 10]], "color": "wood" },
+      { "loft": [[156, 15, 41, 33, 9], [272, 15, 40, 31, 9]], "color": "wood" },
+      { "box": [15.9, 27, 180], "size": [1.4, 5, 18], "mirror": true, "repeat": { "count": 3, "step": [0, 0, 31] }, "color": "black" },
+      { "box": [0, -6, 309], "size": [39, 40, 7], "bevel": 3, "color": "dark" },
+      { "rod": [268, 340], "radius": 9.5, "y": 28, "color": "blued" },
+      { "slab": [[334, -11], [334, 36], [346, 39], [366, 24], [366, -11]], "width": 19, "bevel": 3, "color": "dark" },
+      // barrel, front sight block, cleaning rod, muzzle brake
+      { "rod": [300, 525], "radius": 7.6, "color": "blued" },
+      { "slab": [[470, -12], [470, 22], [476, 33], [498, 33], [504, 22], [504, -12]], "width": 17, "bevel": 2, "color": "dark" },
+      { "rod": [306, 498], "radius": 2.6, "y": -18, "sides": 6, "color": "steel" },
+      { "barrel": [519, 545], "radius": 10.5, "bore": 5, "color": "dark" }
+    ],
+    "sights": [
+      { "box": [0, 41, 486], "size": [2.4, 20, 2.6], "color": "dark" },
+      { "slab": [[478, 32], [480, 55], [492, 55], [494, 32]], "x": 8, "width": 2.6, "mirror": true, "color": "dark" },
+      { "slab": [[92, 35], [92, 46], [142, 42], [142, 35]], "width": 15, "color": "dark" },
+      { "box": [4.7, 47.5, 94], "size": [5.6, 7, 4], "mirror": true, "color": "dark" },
+      { "box": [0, 45, 94], "size": [4, 5, 4], "color": "dark" }
+    ],
+    "mount": [
+      { "rail": [-88, 34], "y": 46, "color": "dark" },
+      { "slab": [[-46, -14], [-46, 30], [-40, 42], [16, 42], [22, 30], [22, -14]], "x": 19.5, "width": 5, "bevel": 1, "color": "dark" },
+      { "box": [10, 38, -12], "size": [22, 5, 60], "color": "dark" }
+    ],
+    "bolt": [
+      { "box": [-15.7, 16, 62], "size": [2.4, 11, 50], "color": "steel" },
+      { "box": [-25, 13, 62], "size": [20, 8, 9], "bevel": 2, "color": "steel" }
+    ],
+    "trigger": [
+      { "bar": [[-3, -33], [-2, -46], [6, -57]], "width": 7, "thick": 4, "color": "steel" }
+    ],
+    "magazine": [
+      { "slab": [[48, -22], [49, -66], [56, -110], [70, -152], [92, -195], [150, -171], [132, -134], [119, -96], [113, -62], [112, -22]], "width": 25, "bevel": 3, "color": "dark" },
+      { "bar": [[68, -44], [70, -74], [76, -108], [90, -148], [108, -182]], "width": 27.6, "thick": 5, "color": "blued" },
+      { "bar": [[81, -44], [83, -74], [89, -104], [102, -142], [119, -177]], "width": 27.6, "thick": 5, "color": "blued" },
+      { "bar": [[94, -44], [96, -73], [102, -100], [114, -137], [130, -172]], "width": 27.6, "thick": 5, "color": "blued" },
+      { "slab": [[88, -192], [91, -200], [156, -173], [152, -166]], "width": 28, "bevel": 2, "color": "blued" },
+      { "box": [0, -19, 82], "size": [9, 9, 54], "bevel": 2, "color": "brass" }
+    ]
+  }
+}
