@@ -1,0 +1,47 @@
+{
+  "name": "Makarov PM",
+  "about": "Pistol, 9×18 mm, 8 rounds",
+  "length": 161,
+  "points": {
+    "grip": [0, -62, -44], "gripUp": [0, 0.96, 0.28],
+    "support": [0, -64, -34], "supportAlong": [0, 0.96, 0.28],
+    "post": [0, 16, 74],
+    "rail": [0, 12, -48],
+    "muzzle": [0, 0, 83],
+    "port": [-8, 6, 10], "portOut": [-1, 0.5, 0],
+    "well": [0, -62, -44], "wellOut": [0, -0.96, -0.28],
+    "handle": [0, 0, -46], "travel": 32
+  },
+  "parts": {
+    "body": [
+      { "slab": [[-58, -12], [-70, -17], [-62, -30], [-65, -56], [-76, -100], [-72, -106], [-40, -106], [-24, -52], [-19, -32], [40, -28], [44, -20], [44, -12]], "width": 22, "bevel": 3, "color": "blued" },
+      // the grip shell goes around the back
+      { "slab": [[-60, -30], [-63, -56], [-74, -98], [-68, -102], [-44, -102], [-28, -52], [-24, -32]], "width": 30, "bevel": 6, "color": "darkwood" },
+      { "box": [15, -66, -50], "size": [1.4, 12, 12], "mirror": true, "color": "dark" },
+      { "bar": [[-25, -42], [-14, -54], [18, -57], [30, -46], [34, -26]], "width": 9, "color": "blued" },
+      { "barrel": [0, 83], "radius": 6.6, "bore": 4.5, "color": "steel" },
+      // the hammer
+      { "slab": [[-70, -8], [-76, 0], [-74, 7], [-68, 8], [-62, -4]], "width": 7, "bevel": 1, "color": "dark" }
+    ],
+    "sights": [
+      { "slab": [[68, 9], [70, 16], [76, 16], [80, 9]], "width": 3, "color": "dark" },
+      { "box": [5, 13, -48], "size": [6, 6, 6], "mirror": true, "color": "dark" },
+      { "box": [0, 11, -48], "size": [4.4, 3, 6], "color": "dark" }
+    ],
+    "bolt": [
+      { "slab": [[-66, -12], [-66, 6], [-60, 10], [76, 10], [81, 4], [81, -8], [76, -12]], "width": 22, "bevel": 4, "color": "blued" },
+      { "box": [0, 10.2, 14], "size": [8, 1.4, 104], "color": "dark" },
+      { "box": [10.9, -2, -58], "size": [1, 14, 2.4], "mirror": true, "repeat": { "count": 6, "step": [0, 0, 5] }, "color": "black" },
+      { "box": [-6.4, 5, 10], "size": [10, 10, 24], "bevel": 2, "color": "steel" },
+      { "box": [11.6, 2, -52], "size": [3, 6, 14], "bevel": 1, "color": "steel" }
+    ],
+    "trigger": [
+      { "bar": [[-3, -30], [-1, -41], [6, -51]], "width": 6, "thick": 4, "color": "dark" }
+    ],
+    "magazine": [
+      { "slab": [[-46, -22], [-70, -104], [-46, -104], [-22, -22]], "width": 18, "bevel": 2, "color": "dark" },
+      { "slab": [[-77, -105], [-78, -111], [-38, -111], [-40, -105]], "width": 26, "bevel": 2, "color": "darkwood" },
+      { "box": [0, -19, -33], "size": [9, 8, 22], "bevel": 2, "color": "brass" }
+    ]
+  }
+}

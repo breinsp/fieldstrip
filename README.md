@@ -43,15 +43,15 @@ godot --path .
 
 ## What it does
 
-<img src="docs/images/all.png" alt="Twenty-one low-poly weapons: rifles, submachine guns, pistols, a shotgun, sniper rifles and launchers" width="900">
+<img src="docs/images/all.png" alt="Twenty-four low-poly weapons: rifles, submachine guns, pistols, a shotgun, sniper rifles and launchers" width="900">
 
-- **21 weapons** to start from: rifles, submachine guns, pistols, a shotgun, a machine gun, sniper rifles and
+- **24 weapons** to start from: rifles, submachine guns, pistols, a shotgun, a machine gun, sniper rifles and
   launchers. They are drawn by hand from what is published about the real ones, and as long as those are.
 - **8 optics** that fit all of them, from a tiny reflex sight to a long scope. The glass is a mesh of its own, for a shader of yours.
 - **Parts that move**: bolt or slide, pump, trigger, magazine, the round of a launcher.
 - **The same hand everywhere.** The middle of the right fist is at the origin of every weapon, so one hand holds them all.
   The other hand, the shoulder, the sight line, the muzzle, the port and the well are points in the file.
-- **Cheap to draw**: one material for everything, with the colors in the vertices, and 700 to 1,700 triangles a weapon. For
+- **Cheap to draw**: one material for everything, with the colors in the vertices, and 700 to 1,800 triangles a weapon. For
   seeing one from afar, `Whole()` is all of it in a single mesh.
 - **Mistakes are told**, with the file, the part and the number of the solid. A misspelled name is an error too.
 

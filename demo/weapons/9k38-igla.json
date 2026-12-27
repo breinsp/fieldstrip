@@ -1,0 +1,56 @@
+{
+  "name": "9K38 Igla",
+  "about": "Anti-aircraft missile in its launch tube, 72 mm",
+  "length": 1700,
+  "points": {
+    "grip": [0, -118, -44], "gripUp": [0, 0.97, 0.24],
+    "support": [0, -58, 236],
+    "butt": [0, -42, -260],
+    "post": [40, 104, 420],
+    "rail": [0, 60, 40],
+    "muzzle": [0, 0, 760],
+    "well": [0, 0, 700], "wellOut": [0, 0, 1]
+  },
+  "parts": {
+    "body": [
+      // a thin tube, with a collar in front and a cone behind
+      { "tube": [[-940, 0], [-940, 54], [-930, 56], [-900, 52], [-868, 40], [668, 40], [676, 52], [748, 52], [760, 47], [760, 36], [660, 36], [660, 0]], "sides": 14, "color": "olive" },
+      { "tube": [[-940.2, 0], [-940.1, 46], [-940, 52]], "sides": 14, "color": "black" },
+      { "tube": [[-640, 39], [-638, 43], [-606, 43], [-604, 39]], "sides": 14, "color": "dark" },
+      { "tube": [[-350, 39], [-346, 45], [-190, 45], [-186, 39]], "sides": 14, "color": "polymer" },
+      { "tube": [[500, 39], [502, 43], [530, 43], [532, 39]], "sides": 14, "color": "dark" },
+      { "box": [0, 40.4, -780], "size": [20, 2, 90], "color": "red" },
+      // sling
+      { "bar": [[-620, -42], [-540, -78], [-300, -98], [-140, -72], [-110, -44]], "x": 6, "width": 22, "thick": 3, "color": "darktan" },
+      // the launcher under it: housing, grip, guard
+      { "slab": [[-96, -34], [-96, -62], [-78, -74], [150, -74], [176, -56], [176, -34]], "width": 44, "bevel": 6, "color": "dark" },
+      { "slab": [[-22, -72], [-66, -72], [-72, -104], [-88, -166], [-80, -174], [-48, -174], [-36, -120]], "width": 30, "bevel": 7, "color": "polymer" },
+      { "bar": [[-26, -74], [-22, -104], [38, -106], [52, -92], [54, -74]], "width": 12, "thick": 4, "color": "dark" },
+      // the battery and its bottle, across the front end of the tube
+      { "strut": [[0, -44, 606], [0, -84, 606]], "radius": 17, "sides": 10, "color": "dark" },
+      { "strut": [[0, -84, 590], [0, -84, 676]], "radius": 30, "sides": 10, "color": "darktan" },
+      { "strut": [[0, -84, 540], [0, -84, 590]], "radius": 17, "sides": 10, "color": "steel" },
+      { "box": [0, 45, 40], "size": [20, 18, 84], "bevel": 2, "color": "dark" },
+      { "rail": [0, 80], "y": 60, "color": "dark" }
+    ],
+    "sights": [
+      // two posts that fold up on the left
+      { "box": [40, 34, 420], "size": [14, 14, 22], "bevel": 2, "color": "dark" },
+      { "slab": [[414, 38], [417, 90], [423, 90], [426, 38]], "x": 40, "width": 8, "color": "dark" },
+      { "box": [40, 98, 420], "size": [2.6, 12, 3], "color": "dark" },
+      { "box": [50, 101, 420], "size": [3, 28, 8], "color": "dark" },
+      { "box": [30, 101, 420], "size": [3, 28, 8], "color": "dark" },
+      { "box": [40, 116, 420], "size": [23, 3, 8], "color": "dark" },
+      { "box": [40, 34, 60], "size": [14, 14, 22], "bevel": 2, "color": "dark" },
+      { "slab": [[54, 38], [57, 94], [63, 94], [66, 38]], "x": 40, "width": 8, "color": "dark" },
+      { "box": [45.6, 98, 60], "size": [5, 14, 5], "color": "dark" },
+      { "box": [34.4, 98, 60], "size": [5, 14, 5], "color": "dark" }
+    ],
+    "trigger": [ { "bar": [[-3, -74], [-2, -87], [6, -100]], "width": 8, "thick": 4, "color": "steel" } ],
+    "round": [
+      // the missile, with the thin spike on its nose
+      { "tube": [[-200, 0], [-200, 32], [650, 32], [684, 27], [694, 20]], "sides": 12, "color": "tan" },
+      { "tube": [[692, 21], [710, 16], [720, 7], [722, 3], [752, 1.6], [754, 0]], "sides": 12, "color": "black" }
+    ]
+  }
+}
