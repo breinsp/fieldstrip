@@ -109,6 +109,9 @@ public sealed record WeaponPoints {
   public float[]? Glass { get; init; }
   public float GlassRadius { get; init; }
 
+  /// <summary>How wide and how high the glass is, if it is a window and not round. Its corners are cut off a little.</summary>
+  public float[]? GlassSize { get; init; }
+
   internal IEnumerable<(string Name, float[] At)> All =>
     new (string, float[]?)[] {
       ("grip", Grip), ("gripUp", GripUp), ("support", Support), ("supportAlong", SupportAlong), ("butt", Butt), ("post", Post), ("rail", Rail), ("muzzle", Muzzle),
@@ -136,7 +139,7 @@ public sealed class WeaponDesign {
   private static readonly Dictionary<string, string> _colors = new() {
     ["blued"] = "#303236", ["dark"] = "#212224", ["black"] = "#09090a", ["polymer"] = "#1b1b1c", ["steel"] = "#6e6f70",
     ["wood"] = "#6e3c1c", ["darkwood"] = "#4d2612", ["tan"] = "#85704f", ["darktan"] = "#66553c", ["olive"] = "#414a2a",
-    ["brass"] = "#a87d30", ["copper"] = "#8f4d2b", ["red"] = "#8c140f", ["white"] = "#c7c7bf",
+    ["brass"] = "#a87d30", ["copper"] = "#8f4d2b", ["red"] = "#8c140f", ["white"] = "#c7c7bf", ["glow"] = "#" + WeaponKit.Glow.ToHtml(false),
   };
 
   private readonly Dictionary<WeaponPart, ArrayMesh> _meshes = [];
@@ -175,6 +178,7 @@ public sealed class WeaponDesign {
     try {
       var design = JsonSerializer.Deserialize<WeaponDesign>(json, _options) ?? throw new FormatException("The file is empty.");
       foreach (var (name, point) in design.Points.All) { Solid.Point(point, name); }
+      if (design.Points.GlassSize is { Length: not 2 }) { throw new FormatException("\"glassSize\" takes 2 numbers."); }
       if (!design.Has(WeaponPart.Body)) { throw new FormatException("\"parts\" has no \"body\"."); }
       if ((design.Has(WeaponPart.Magazine) || design.Has(WeaponPart.Round)) && design.Points.Well is null) {
         throw new FormatException("What goes into the weapon needs a \"well\" among the points.");
@@ -223,22 +227,22 @@ public sealed class WeaponDesign {
   /// <summary>All that is on it in one mesh, for seeing it from afar, with its own sights or with room for an optic.</summary>
   public ArrayMesh Whole(bool sights = true) {
     if ((sights ? _whole : _bare) is { } built) { return built; }
-    var kit = new WeaponKit { Origin = Fist };
+    var kit = new WeaponKit { Origin = Fist, Glows = false }; // nobody sees the dots from afar, and it stays one mesh to draw
     foreach (var part in Parts.Keys.Where(part => part is not (WeaponPart.Round or WeaponPart.Spare) && part != (sights ? WeaponPart.Mount : WeaponPart.Sights))) { Draw(kit, part); }
     var mesh = kit.Build();
     return sights ? _whole = mesh : _bare = mesh;
   }
 
-  /// <summary>The glass of an optic, as a disc of its own that is seen from behind. What is on it is up to its material.</summary>
+  /// <summary>The glass of an optic, as a disc or a window of its own that is seen from behind. What is on it is up to its material.</summary>
   public ArrayMesh Glass() {
-    const int Sides = 24;
     if (_glass is not null) { return _glass; }
-    var (middle, radius) = (At(Points.Glass), Points.GlassRadius * 0.001f);
-    var points = new Vector3[Sides * 3];
-    for (var i = 0; i < Sides; i++) {
+    var middle = At(Points.Glass);
+    var edge = Points.GlassSize is { } size ? Window(size[0] * 0.0005f, size[1] * 0.0005f) : Disc(Points.GlassRadius * 0.001f);
+    var points = new Vector3[edge.Length * 3];
+    for (var i = 0; i < edge.Length; i++) {
       points[i * 3] = middle;
-      points[(i * 3) + 1] = Edge(i);
-      points[(i * 3) + 2] = Edge(i + 1);
+      points[(i * 3) + 1] = middle + edge[i];
+      points[(i * 3) + 2] = middle + edge[(i + 1) % edge.Length];
     }
     var arrays = new Godot.Collections.Array();
     arrays.Resize((int)Godot.Mesh.ArrayType.Max);
@@ -247,11 +251,14 @@ public sealed class WeaponDesign {
     _glass = new();
     _glass.AddSurfaceFromArrays(Godot.Mesh.PrimitiveType.Triangles, arrays);
     return _glass;
+  }
 
-    Vector3 Edge(int i) {
-      var angle = i * MathF.Tau / Sides;
-      return middle + (radius * new Vector3(MathF.Cos(angle), MathF.Sin(angle), 0f));
-    }
+  private static Vector3[] Disc(float radius) =>
+    [.. Enumerable.Range(0, 24).Select(i => i * MathF.Tau / 24).Select(angle => radius * new Vector3(MathF.Cos(angle), MathF.Sin(angle), 0f))];
+
+  private static Vector3[] Window(float x, float y) {
+    var cut = MathF.Min(x, y) * 0.2f;
+    return [new(x, y - cut, 0f), new(x - cut, y, 0f), new(cut - x, y, 0f), new(-x, y - cut, 0f), new(-x, cut - y, 0f), new(cut - x, -y, 0f), new(x - cut, -y, 0f), new(x, cut - y, 0f)];
   }
 
   private Vector3 Fist => Solid.Point(Points.Grip, "grip");

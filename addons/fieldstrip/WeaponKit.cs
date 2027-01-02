@@ -14,10 +14,12 @@ public sealed class WeaponKit {
   private const float Unit = 0.001f;
 
   private static StandardMaterial3D? _paint;
+  private static StandardMaterial3D? _light;
 
   private readonly List<Vector3> _points = [];
   private readonly List<Vector3> _normals = [];
   private readonly List<Color> _colors = [];
+  private readonly List<Vector3> _lit = [];
 
   /// <summary>What is at the middle of the finished mesh, in millimeters.</summary>
   public Vector3 Origin { get; init; }
@@ -36,7 +38,18 @@ public sealed class WeaponKit {
     Metallic = 0.12f,
   };
 
-  public int Triangles => _points.Count / 3;
+  /// <summary>The color of the small dots on night sights. What has it gives a little light of its own, if it <see cref="Glows"/>.</summary>
+  public static readonly Color Glow = new("#58a866");
+
+  public bool Glows { get; init; } = true;
+
+  /// <summary>What the dots are painted with: as bright by night as by day.</summary>
+  public static StandardMaterial3D Light => _light ??= new() {
+    AlbedoColor = Glow,
+    ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+  };
+
+  public int Triangles => (_points.Count + _lit.Count) / 3;
 
   public ArrayMesh Build() {
     var mesh = new ArrayMesh();
@@ -51,6 +64,14 @@ public sealed class WeaponKit {
     arrays[(int)Mesh.ArrayType.Color] = _colors.ToArray();
     mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
     mesh.SurfaceSetMaterial(0, Paint);
+    if (_lit.Count > 0) {
+      using var dots = new Godot.Collections.Array();
+      dots.Resize((int)Mesh.ArrayType.Max);
+      dots[(int)Mesh.ArrayType.Vertex] = _lit.ToArray();
+      mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, dots);
+      mesh.SurfaceSetMaterial(1, Light);
+    }
+
     return mesh;
   }
 
@@ -213,6 +234,11 @@ public sealed class WeaponKit {
     if (normal.Dot(away) < 0.0f) {
       normal = -normal;
       (b, c) = (c, b);
+    }
+
+    if (Glows && color == Glow) {
+      _lit.AddRange(new[] { a, c, b }.Select(point => (point - Origin) * Unit));
+      return;
     }
 
     foreach (var point in new[] { a, c, b }) { // Godot's front faces go clockwise

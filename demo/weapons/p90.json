@@ -32,9 +32,11 @@
     ],
     "sights": [
       { "box": [0, 75.5, 84], "size": [2.4, 13, 2.6], "color": "dark" },
-      { "box": [8, 77, 84], "size": [2.6, 16, 13], "mirror": true, "color": "dark" },
-      { "box": [6.2, 75.5, -16], "size": [7.6, 13, 5], "mirror": true, "color": "dark" },
-      { "box": [0, 73, -16], "size": [5, 8, 5], "color": "dark" }
+      { "box": [0, 80.9, 82.5], "size": [1.2, 1.2, 0.6], "color": "glow" },
+      { "box": [8, 77, 84], "size": [2.2, 16, 10], "mirror": true, "color": "dark" },
+      { "box": [4.9, 75.5, -16], "size": [4, 13, 5], "mirror": true, "color": "dark" },
+      { "box": [0, 72.25, -16], "size": [5.8, 6.5, 5], "color": "dark" },
+      { "box": [4.9, 80, -18.7], "size": [1.1, 1.1, 0.6], "mirror": true, "color": "glow" }
     ],
     "bolt": [
       { "box": [28, 12, 82], "size": [9, 11, 15], "bevel": 2, "mirror": true, "color": "steel" }

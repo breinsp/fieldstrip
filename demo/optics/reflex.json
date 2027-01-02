@@ -1,17 +1,22 @@
 {
   "name": "Reflex sight",
-  "about": "Open sight with a round window",
-  // y is up from the rail, and z forward from the middle of the clamp
-  "points": { "glass": [0, 38, 34], "glassRadius": 14 },
+  "about": "An open round window on a low body",
+  // y is up from the rail, and z forward from the middle of the clamp. 62 mm long, and the ring 29 across
+  "points": { "glass": [0, 30, 17], "glassRadius": 12.4 },
   "parts": {
     "body": [
-      { "box": [0, 2, -1.0], "size": [26, 9, 82], "color": "dark", "bevel": 2 },
-      { "box": [-15, 0, -1.0], "size": [5, 7, 14], "color": "steel", "bevel": 1 },
-      { "slab": [[-44, 5], [-40, 16], [22, 16], [30, 24], [42, 24], [42, 5]], "width": 26, "color": "polymer", "bevel": 4 },
-      { "tube": [[30, 14], [30, 18], [39, 18], [39, 14], [30, 14]], "y": 38, "sides": 12, "color": "polymer" },
-      { "slab": [[24, 16], [30, 30], [40, 30], [42, 16]], "width": 5, "color": "polymer", "x": 15.5, "mirror": true },
-      { "box": [0, 17, -26], "size": [12, 3, 16], "color": "dark", "bevel": 1 },
-      { "box": [-13.4, 11, -8], "size": [3, 8, 12], "color": "steel", "bevel": 1 }
+      { "slab": [[-26, 0], [-26, 8], [26, 8], [26, 0]], "width": 26, "color": "dark", "bevel": 2 },
+      { "box": [-15, 3.5, 0], "size": [5, 7, 26], "color": "steel", "bevel": 1.5 },
+      { "strut": [[-16, 3.5, 0], [-20, 3.5, 0]], "radius": 4.5, "sides": 6, "color": "steel" },
+      // low behind, so that nothing is in the way, and up to the ring in front
+      { "loft": [[-30, 8, 13, 22, 3], [-26, 7, 15, 27, 4], [4, 7, 15, 27, 4], [13, 7, 18, 28, 4], [25, 7, 18, 28, 4], [29, 8, 15, 24, 4]], "color": "polymer" },
+      { "tube": [[12, 12.6], [12, 14.2], [13, 14.8], [22, 14.8], [25, 14], [25, 12.6], [12, 12.6]], "y": 30, "sides": 24, "color": "polymer" },
+      { "slab": [[7, 14], [12, 28], [23, 28], [27, 14]], "width": 2.2, "color": "polymer", "x": 13.8, "bevel": 0.8, "mirror": true },
+      // the battery from above, the light, and the buttons
+      { "strut": [[0, 14, -14], [0, 16, -14]], "radius": 9, "sides": 14, "color": "dark" },
+      { "box": [0, 16.2, -14], "size": [11, 0.9, 1.8], "color": "steel" },
+      { "box": [0, 15.6, -2], "size": [6, 2, 5], "color": "black" },
+      { "box": [-13.6, 11.5, -10], "size": [2, 5, 12], "color": "dark", "bevel": 0.6, "mirror": true }
     ]
   }
 }
