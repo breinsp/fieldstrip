@@ -1,18 +1,32 @@
 {
   "name": "Holographic sight",
-  "about": "A wide window under a steel hood",
-  // y is up from the rail, and z forward from the middle of the clamp
-  "points": { "glass": [0, 37, 20], "glassRadius": 15 },
+  "about": "A wide window under a thin hood",
+  // y is up from the rail, and z forward from the middle of the clamp. 96 mm long, 64 high and 54 wide with everything on it
+  "points": { "glass": [0, 37, 6], "glassRadius": 11, "glassSize": [30, 23] },
   "parts": {
     "body": [
-      { "box": [0, 2, -1.0], "size": [26, 9, 90], "color": "dark", "bevel": 2 },
-      { "box": [-15, 0, -1.0], "size": [5, 7, 14], "color": "steel", "bevel": 1 },
-      { "slab": [[-50, 6], [-50, 18], [-44, 22], [8, 22], [14, 18], [46, 18], [46, 6]], "width": 38, "color": "polymer", "bevel": 4 },
-      { "slab": [[8, 16], [10, 54], [14, 58], [36, 58], [42, 50], [44, 16]], "width": 4, "color": "dark", "x": 19, "bevel": 1, "mirror": true },
-      { "box": [0, 56.6, 25], "size": [41, 4, 22], "color": "dark", "bevel": 1 },
-      { "box": [0, 20, 24], "size": [36, 5, 32], "color": "dark" },
-      { "box": [0, 20, -50], "size": [20, 7, 3], "color": "dark" },
-      { "box": [-19.4, 13, -18], "size": [2, 7, 18], "color": "steel", "bevel": 1 }
+      // the clamp and its lever
+      { "slab": [[-46, 0], [-46, 8], [44, 8], [44, 0]], "width": 27, "color": "dark", "bevel": 2 },
+      { "box": [-15.5, 3.5, 4], "size": [5, 7, 34], "color": "steel", "bevel": 1.5 },
+      { "strut": [[-17, 3.5, -12], [-21, 3.5, -12]], "radius": 4.5, "sides": 8, "color": "steel" },
+      // the housing: low behind the window, with the battery across its front
+      { "loft": [[-48, 8, 17, 30, 3], [-44, 7, 21, 36, 4], [-8, 7, 23, 38, 4], [34, 7, 23, 38, 4], [40, 8, 21, 36, 4]], "color": "polymer" },
+      { "strut": [[-19, 13.5, 38], [19, 13.5, 38]], "radius": 9, "sides": 12, "color": "polymer" },
+      { "strut": [[19, 13.5, 38], [23, 13.5, 38]], "radius": 8, "sides": 12, "color": "dark" },
+      { "box": [24, 13.5, 38], "size": [2, 2.5, 11], "color": "steel" },
+      // the buttons one sees from behind
+      { "box": [-7, 14, -48.6], "size": [9, 6, 2.4], "color": "dark", "bevel": 0.8 },
+      { "box": [7, 14, -48.6], "size": [9, 6, 2.4], "color": "dark", "bevel": 0.8 },
+      // the hood: two thin walls that lean forward, and a roof
+      { "slab": [[-9, 20], [-5, 46], [-1, 51], [25, 51], [30, 46], [35, 20]], "width": 2.6, "color": "polymer", "x": 17, "bevel": 0.8, "mirror": true },
+      { "slab": [[-3, 49], [-1, 51.6], [25, 51.6], [28, 49]], "width": 35, "color": "polymer", "bevel": 1.2 },
+      { "box": [0, 24, 7], "size": [33, 3, 22], "color": "black" },
+      // the steel guard around it
+      { "slab": [[1, 20], [4, 43], [9, 47], [18, 47], [22, 43], [25, 20]], "width": 1.6, "color": "dark", "x": 19, "bevel": 0.6, "mirror": true },
+      { "strut": [[18, 27, 13], [20.8, 27, 13]], "radius": 2.6, "sides": 6, "color": "steel", "mirror": true },
+      // windage and elevation
+      { "strut": [[-18, 15, -22], [-20.4, 15, -22]], "radius": 3.6, "sides": 8, "color": "steel" },
+      { "strut": [[-18, 15, -10], [-20.4, 15, -10]], "radius": 3.6, "sides": 8, "color": "steel" }
     ]
   }
 }

@@ -37,11 +37,13 @@
     ],
     "sights": [
       { "slab": [[308, 22], [314, 34], [330, 34], [332, 22]], "width": 14, "color": "dark" },
-      { "box": [0, 40, 322], "size": [2.4, 16, 2.6], "color": "dark" },
-      { "slab": [[314, 32], [315, 52], [329, 52], [330, 32]], "x": 8, "width": 2.6, "mirror": true, "color": "dark" },
-      { "slab": [[-24, 24], [-20, 36], [-4, 36], [0, 24]], "width": 22, "bevel": 1, "color": "dark" },
-      { "box": [6.4, 41, -14], "size": [7.8, 14, 4], "mirror": true, "color": "dark" },
-      { "box": [0, 38, -14], "size": [5.4, 9, 4], "color": "dark" }
+      { "box": [0, 40, 322], "size": [2.6, 16, 2.6], "color": "dark" },
+      { "box": [0, 46.7, 320.5], "size": [1.6, 1.6, 0.6], "color": "glow" },
+      { "slab": [[314, 32], [315, 52], [329, 52], [330, 32]], "x": 8, "width": 2.4, "mirror": true, "color": "dark" },
+      { "slab": [[-24, 24], [-20, 36], [-4, 36], [0, 24]], "width": 17, "bevel": 1, "color": "dark" },
+      { "box": [5.15, 41.5, -14], "size": [4.5, 13, 4], "mirror": true, "color": "dark" },
+      { "box": [0, 38.25, -14], "size": [5.8, 6.5, 4], "color": "dark" },
+      { "box": [5.15, 46, -16.2], "size": [1.1, 1.1, 0.6], "mirror": true, "color": "glow" }
     ],
     "mount": [
       { "rail": [-60, 46], "y": 38, "color": "dark" },

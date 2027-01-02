@@ -33,6 +33,7 @@ What comes out is in meters, with the middle of the right fist (`grip`) at the o
 | `well`, `wellOut` | The origin of the magazine, or of a launcher's round, and which way it comes out |
 | `handle`, `travel` | The handle of the bolt, and how far it goes back (one number) |
 | `glass`, `glassRadius` | Of an optic: the glass one looks into. In a closed tube it has to be nearer to the eye than what closes it |
+| `glassSize` | How wide and how high it is, `[30, 22]`, if it is a window and not round. `glassRadius` is then about half its height |
 
 For an optic, y is up from the rail and z forward from the middle of its clamp. For what goes to `thread` and `under`, the axes are those of the weapon.
 For what goes to `side`, x is away from the weapon.
@@ -71,6 +72,6 @@ And any of them:
 
 | | |
 |---|---|
-| `color` | `blued`, `dark`, `black`, `polymer`, `steel`, `wood`, `darkwood`, `tan`, `darktan`, `olive`, `brass`, `copper`, `red`, `white`, one from `colors`, or `#rrggbb` |
+| `color` | `blued`, `dark`, `black`, `polymer`, `steel`, `wood`, `darkwood`, `tan`, `darktan`, `olive`, `brass`, `copper`, `red`, `white`, `glow` (the dots of night sights, as bright in the dark as by day), one from `colors`, or `#rrggbb` |
 | `mirror` | `true` for the same again on the other side |
 | `repeat` | `{ "count": 5, "step": [0, 0, 14] }` for a row |

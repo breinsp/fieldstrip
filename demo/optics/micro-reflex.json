@@ -1,16 +1,19 @@
 {
   "name": "Micro reflex",
   "about": "The smallest: a window on a plate",
-  // y is up from the rail, and z forward from the middle of the clamp
-  "points": { "glass": [0, 24, 14], "glassRadius": 11.5 },
+  // y is up from the rail, and z forward from the middle of the clamp. 46 mm long, 28 wide, 35 high with its plate
+  "points": { "glass": [0, 23.5, 14], "glassRadius": 8.5, "glassSize": [22, 17] },
   "parts": {
     "body": [
-      { "box": [0, 3, 0], "size": [26, 8, 48], "color": "dark", "bevel": 2 },
-      { "slab": [[-22, 6], [-20, 12], [4, 12], [10, 8], [10, 6]], "width": 24, "color": "polymer", "bevel": 2 },
-      { "slab": [[8, 6], [10, 36], [14, 39], [19, 39], [21, 6]], "width": 4, "color": "polymer", "x": 14, "bevel": 1, "mirror": true },
-      { "box": [0, 38.4, 15], "size": [31, 4, 9], "color": "polymer", "bevel": 1 },
-      { "box": [0, 9.4, 14], "size": [27, 5, 10], "color": "polymer" },
-      { "box": [-12.4, 9, -10], "size": [2, 5, 8], "color": "steel" }
+      { "slab": [[-22, 0], [-22, 8], [22, 8], [22, 0]], "width": 24, "color": "dark", "bevel": 1.5 },
+      { "loft": [[-23, 8, 12, 23, 2], [-20, 7, 14, 27, 3], [5, 7, 14, 27, 3], [9, 7, 15, 28, 3], [19, 7, 15, 28, 3], [22, 8, 13, 25, 3]], "color": "polymer" },
+      // the window: thin sides, and a roof with a dent between two ears, which takes the knocks
+      { "slab": [[6, 13], [10, 29], [12, 34], [18, 34], [20, 13]], "width": 2.4, "color": "polymer", "x": 12.4, "bevel": 0.7, "mirror": true },
+      { "box": [0, 33.2, 15], "size": [25, 2.4, 6], "color": "polymer", "bevel": 0.7 },
+      { "box": [10.4, 34.6, 15], "size": [5.6, 2, 5.6], "color": "polymer", "bevel": 0.7, "mirror": true },
+      { "box": [0, 14.3, -1], "size": [5, 1, 4], "color": "black" },
+      { "strut": [[0, 13, -13], [0, 14.4, -13]], "radius": 2.4, "sides": 8, "color": "steel" },
+      { "strut": [[-13, 10.5, -6], [-14.6, 10.5, -6]], "radius": 3.4, "sides": 10, "color": "dark", "mirror": true }
     ]
   }
 }
